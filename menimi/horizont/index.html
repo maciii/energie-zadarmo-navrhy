@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Návrh 1 – Horizont | Menimi Energy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#171717;font:17px/1.5 'Hanken Grotesk','Segoe UI',sans-serif}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #1f5fd0;outline-offset:2px}
+.navrh h1,.navrh h2,.navrh h3{text-wrap:balance}.navrh p{text-wrap:pretty}
+.na a{color:#171717}.nb a{color:#1a1a1a}.nc a{color:#14233b}
+.row:hover{background:#f5f4f2}
+.pan{clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 26px,100% calc(100% - 26px),calc(100% - 26px) 100%,26px 100%,0 calc(100% - 26px),0 26px)}
+.btn{clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+summary{cursor:pointer}
+.phone{display:none}
+@media(min-width:900px){.four{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:900px){.desk{display:none!important}.phone{display:flex}}
+.scena{--sky:#a6d8f4;--ink:#14233b;--dayBg:#f39423;--nightBg:#fff;--hill1:#7fb7c4;--hill2:#5c9c7c;--grass:#7db552;--tree:#2f6b4a;--line:#3d4c60;--wall:#fff;--wallShade:#d8e2ea;--roof:#2a2f3a;--window:#cfe6f5;--frame:#6b4a2f;--car:#fff}
+.scena.noc{--sky:#1c3158;--ink:#fff;--dayBg:#fff;--nightBg:#f39423;--hill1:#24426b;--hill2:#1d3a52;--grass:#254b3c;--tree:#16322f;--line:#8fa3bd;--wall:#c9d0dc;--wallShade:#a9b3c4;--roof:#10192a;--window:#ffd46b;--frame:#3b2a1c;--car:#e4e8ee}
+.scena .vecer,.scena.noc .ve-dne{display:none}.scena.noc .vecer{display:inline}
+.flow{animation:tok 1.6s linear infinite}@keyframes tok{to{stroke-dashoffset:-36}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+</style>
+</head>
+<body>
+<main class="navrh na">
+<div style="background: #ffffff; color: #171717; font-family: 'Hanken Grotesk', 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.55; overflow-x: clip">
+
+<header style="max-width: 1320px; margin: 0 auto; padding: 18px clamp(20px, 4vw, 40px); display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="#uvod" style="display: block; line-height: 0"><img src="../img/logo.png" alt="Menimi Energy" style="width: 148px; height: auto"></a>
+<nav class="desk" style="display: flex; align-items: center; gap: 34px; font-weight: 500">
+<a href="#sluzby" style="text-decoration: none">Služby</a>
+<a href="#postup" style="text-decoration: none">Jak pracujeme</a>
+<a href="#realizace" style="text-decoration: none">Realizace</a>
+<a href="#kontakt" style="text-decoration: none">Kontakt</a>
+<a href="tel:+420774408693" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 6px; background: #171717; color: #ffffff; text-decoration: none">774 408 693</a>
+</nav>
+<button type="button" class="phone" data-menu aria-expanded="false" style="align-items: center; min-height: 46px; padding: 0 18px; border: 1px solid #171717; border-radius: 6px; background: #ffffff; color: #171717; font: inherit; font-weight: 600">Menu</button>
+</header>
+<nav class="phone menu" hidden style="flex-direction: column; padding: 0 20px 20px; font-size: 22px; font-weight: 600">
+<a href="#sluzby" style="padding: 12px 0; border-top: 1px solid #dddad5; text-decoration: none">Služby</a>
+<a href="#postup" style="padding: 12px 0; border-top: 1px solid #dddad5; text-decoration: none">Jak pracujeme</a>
+<a href="#realizace" style="padding: 12px 0; border-top: 1px solid #dddad5; text-decoration: none">Realizace</a>
+<a href="#kontakt" style="padding: 12px 0; border-top: 1px solid #dddad5; text-decoration: none">Kontakt</a>
+</nav>
+
+
+<section id="uvod">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(28px, 4.5vw, 64px) clamp(20px, 4vw, 40px) clamp(32px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 64px">
+<h1 style="margin: 0; flex: 1 1 560px; min-width: 0; max-width: 800px; font-size: clamp(42px, 5.6vw, 80px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 600">Elektřina z vlastní střechy. Papíry nechte na nás.</h1>
+<div style="flex: 0 1 380px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+<p style="margin: 0; font-size: 19px">Navrhneme a postavíme vám fotovoltaiku, vyřídíme povolení u distributora i podklady k dotaci.</p>
+<a href="#kontakt" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; border-radius: 6px; background: #f39423; color: #171717; font-weight: 600; font-size: 18px; text-decoration: none">Domluvit schůzku u vás doma</a>
+</div>
+</div>
+<img src="../img/hory.jpg" alt="Fotovoltaické panely na střeše v Ostravici, za nimi zalesněné kopce Beskyd" style="display: block; width: 100%; height: clamp(320px, 42vw, 640px); object-fit: cover; object-position: 50% 78%">
+<div style="background: #171717; color: #ffffff">
+<div style="max-width: 1320px; margin: 0 auto; padding: 30px clamp(20px, 4vw, 40px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 18px 40px">
+<p style="margin: 0"><strong style="display: block; font-size: 21px; font-weight: 600">Rodinná firma z Ostravice</strong>založená v roce 2013</p>
+<p style="margin: 0"><strong style="display: block; font-size: 21px; font-weight: 600">Fotovoltaiky od roku 2019</strong>dnes naše hlavní práce</p>
+<p style="margin: 0"><strong style="display: block; font-size: 21px; font-weight: 600">Záruka 24 měsíců na montáž</strong>s možností prodloužení</p>
+<p style="margin: 0"><strong style="display: block; font-size: 21px; font-weight: 600">Denní monitoring provozu</strong>u každé elektrárny, kterou postavíme</p>
+</div>
+</div>
+</section>
+
+<section id="sluzby" style="max-width: 1320px; margin: 0 auto; padding: clamp(64px, 8vw, 120px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 40px 80px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<h2 style="margin: 0; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.06; letter-spacing: -0.025em; font-weight: 600">Co pro vás uděláme</h2>
+<img loading="lazy" src="../img/nabijecka.jpg" alt="Nabíjecí stanice pro elektromobil s logem Menimi Energy" style="display: block; width: 100%; max-width: 460px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px">
+</div>
+<div style="flex: 1.7 1 520px; min-width: 0; display: flex; flex-direction: column">
+<a href="#kontakt" class="row" style="display: block; padding: 26px 16px; border-top: 2px solid #171717; text-decoration: none">
+<h3 style="margin: 0 0 6px; font-size: 28px; line-height: 1.2; font-weight: 600">Fotovoltaika</h3>
+<p style="margin: 0; max-width: 60ch; color: #4a4845">Kompletní elektrárna na klíč, od prvního návrhu přes projekt a montáž až po uvedení do provozu.</p></a>
+<a href="#kontakt" class="row" style="display: block; padding: 26px 16px; border-top: 1px solid #cfccc6; text-decoration: none">
+<h3 style="margin: 0 0 6px; font-size: 28px; line-height: 1.2; font-weight: 600">Nabíjecí stanice</h3>
+<p style="margin: 0; max-width: 60ch; color: #4a4845">Dodáme a zapojíme stanice GoodWe, Teltonika a IONT tech i nabíječky dodané výrobcem auta. Na zeď, do garáže nebo na sloupek.</p></a>
+<a href="#kontakt" class="row" style="display: block; padding: 26px 16px; border-top: 1px solid #cfccc6; text-decoration: none">
+<h3 style="margin: 0 0 6px; font-size: 28px; line-height: 1.2; font-weight: 600">Rozvaděče</h3>
+<p style="margin: 0; max-width: 60ch; color: #4a4845">Typové rozvodnice držíme skladem, domovní vyrobíme na míru. Vždy s tepelným výpočtem a prohlášením o shodě.</p></a>
+<a href="#kontakt" class="row" style="display: block; padding: 26px 16px; border-top: 1px solid #cfccc6; text-decoration: none">
+<h3 style="margin: 0 0 6px; font-size: 28px; line-height: 1.2; font-weight: 600">Servis a revize</h3>
+<p style="margin: 0; max-width: 60ch; color: #4a4845">Pravidelné prohlídky, revize a vzdálený dohled nad elektrárnou i nabíjecí stanicí.</p></a>
+<a href="#kontakt" class="row" style="display: block; padding: 26px 16px; border-top: 1px solid #cfccc6; border-bottom: 1px solid #cfccc6; text-decoration: none">
+<h3 style="margin: 0 0 6px; font-size: 28px; line-height: 1.2; font-weight: 600">Projekty a elektroinstalace</h3>
+<p style="margin: 0; max-width: 60ch; color: #4a4845">Dokumentace, přípojky, elektroměrové pilíře a kompletní rozvody pro domy, byty i firmy.</p></a>
+</div>
+</section>
+
+<section id="postup" style="background: #f39423">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(56px, 7vw, 104px) clamp(20px, 4vw, 40px)">
+<h2 style="margin: 0 0 clamp(32px, 4vw, 56px); max-width: 760px; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.06; letter-spacing: -0.025em; font-weight: 600">Od první schůzky po zapnutí obvykle v řádu týdnů</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 32px 36px">
+<li style="border-top: 2px solid #171717; padding-top: 18px"><h3 style="margin: 0 0 8px; font-size: 23px; line-height: 1.2; font-weight: 600">Přijedeme k vám</h3><p style="margin: 0">Osobně projdeme dům i vaši spotřebu a řekneme, co má smysl.</p></li>
+<li style="border-top: 2px solid #171717; padding-top: 18px"><h3 style="margin: 0 0 8px; font-size: 23px; line-height: 1.2; font-weight: 600">Navrhneme řešení</h3><p style="margin: 0">Dostanete návrh na míru a projektovou dokumentaci.</p></li>
+<li style="border-top: 2px solid #171717; padding-top: 18px"><h3 style="margin: 0 0 8px; font-size: 23px; line-height: 1.2; font-weight: 600">Vyřídíme úřady</h3><p style="margin: 0">Povolení distributora i žádost o dotaci, je-li zrovna otevřená.</p></li>
+<li style="border-top: 2px solid #171717; padding-top: 18px"><h3 style="margin: 0 0 8px; font-size: 23px; line-height: 1.2; font-weight: 600">Postavíme a hlídáme</h3><p style="margin: 0">Namontujeme, zrevidujeme, předáme a dál sledujeme provoz.</p></li>
+</ol>
+</div>
+</section>
+
+<section id="realizace" style="max-width: 1320px; margin: 0 auto; padding: clamp(64px, 8vw, 120px) clamp(20px, 4vw, 40px)">
+<h2 style="margin: 0 0 clamp(28px, 3vw, 44px); font-size: clamp(34px, 3.6vw, 52px); line-height: 1.06; letter-spacing: -0.025em; font-weight: 600">Naše střechy v okolí</h2>
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 24px">
+<figure style="margin: 0; flex: 1.9 1 520px; min-width: 0"><img loading="lazy" src="../img/ostravice2.jpg" alt="Rodinný dům s panely na taškové střeše" style="display: block; width: 100%; height: clamp(240px, 33vw, 480px); object-fit: cover; border-radius: 6px"><figcaption style="padding-top: 12px; font-weight: 500">Ostravice</figcaption></figure>
+<figure style="margin: 0; flex: 1 1 300px; min-width: 0"><img loading="lazy" src="../img/drevo.jpg" alt="Dřevostavba s černými panely na plechové střeše" style="display: block; width: 100%; height: clamp(240px, 33vw, 480px); object-fit: cover; object-position: 40% 50%; border-radius: 6px"><figcaption style="padding-top: 12px; font-weight: 500">Pstruží</figcaption></figure>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 24px">
+<figure style="margin: 0; flex: 1 1 300px; min-width: 0"><img loading="lazy" src="../img/sedliste.jpg" alt="Bungalov s řadou panelů a bazénem" style="display: block; width: 100%; height: clamp(220px, 21vw, 300px); object-fit: cover; border-radius: 6px"><figcaption style="padding-top: 12px; font-weight: 500">Sedliště</figcaption></figure>
+<figure style="margin: 0; flex: 1 1 300px; min-width: 0"><img loading="lazy" src="../img/palkovice.jpg" alt="Panely na střeše altánu pod lesem" style="display: block; width: 100%; height: clamp(220px, 21vw, 300px); object-fit: cover; border-radius: 6px"><figcaption style="padding-top: 12px; font-weight: 500">Palkovice</figcaption></figure>
+<figure style="margin: 0; flex: 1 1 300px; min-width: 0"><img loading="lazy" src="../img/ludgerovice.jpg" alt="Novostavba s panely na valbové střeše" style="display: block; width: 100%; height: clamp(220px, 21vw, 300px); object-fit: cover; border-radius: 6px"><figcaption style="padding-top: 12px; font-weight: 500">Ludgeřovice</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section style="background: #f1efec">
+<div style="max-width: 1320px; margin: 0 auto; padding: clamp(56px, 7vw, 104px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px">
+<img loading="lazy" src="../img/ostravice.jpg" alt="Přístřešek s panely a vyskládaným dřevem v Ostravici" style="display: block; flex: 1.2 1 440px; min-width: 0; max-width: 100%; height: clamp(260px, 31vw, 440px); object-fit: cover; object-position: 78% 50%; border-radius: 6px">
+<figure style="margin: 0; flex: 1 1 400px; min-width: 0">
+<blockquote style="margin: 0; font-size: clamp(27px, 2.7vw, 38px); line-height: 1.22; letter-spacing: -0.015em; font-weight: 500">„Elektrárna na sebe nejen vydělává, ale poznali jsme přátele, které máme rádi.“</blockquote>
+<figcaption style="margin-top: 26px"><strong style="font-weight: 600">Václav Anděl, Ostravice</strong><br>9,9 kW, baterie 10,65 kWh</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="kontakt" style="max-width: 1320px; margin: 0 auto; padding: clamp(64px, 8vw, 120px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 48px 88px">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 style="margin: 0 0 20px; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.06; letter-spacing: -0.025em; font-weight: 600">Zavolejte, nebo nechte číslo</h2>
+<p style="margin: 0 0 32px; max-width: 46ch">Když pro vás nebudeme mít kapacitu, řekneme to rovnou a doporučíme jinou firmu. Zálohu si kvůli čekání brát nebudeme.</p>
+<p style="margin: 0 0 18px"><strong style="font-weight: 600">Ing. Miroslav Menšík, MBA</strong><br>technické záležitosti<br><a href="tel:+420774408693" style="font-size: 26px; font-weight: 600">774 408 693</a></p>
+<p style="margin: 0 0 18px"><strong style="font-weight: 600">Mgr. Nikola Menšíková</strong><br>kancelář<br><a href="tel:+420774996722" style="font-size: 26px; font-weight: 600">774 996 722</a></p>
+<p style="margin: 0"><a href="mailto:office@menimi.cz">office@menimi.cz</a></p>
+</div>
+<form style="flex: 1.1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<label for="a-jmeno" style="display: flex; flex-direction: column; gap: 8px; font-weight: 500">Jméno<input id="jmeno" type="text" autocomplete="name" style="width: 100%; min-height: 54px; padding: 0 16px; border: 1px solid #85817a; border-radius: 6px; background: #ffffff; font: inherit; color: #171717"></label>
+<label for="a-tel" style="display: flex; flex-direction: column; gap: 8px; font-weight: 500">Telefon<input id="tel" type="tel" autocomplete="tel" style="width: 100%; min-height: 54px; padding: 0 16px; border: 1px solid #85817a; border-radius: 6px; background: #ffffff; font: inherit; color: #171717"></label>
+<label for="a-zprava" style="display: flex; flex-direction: column; gap: 8px; font-weight: 500">O co máte zájem a kde<textarea id="zprava" rows="5" placeholder="Třeba: fotovoltaika s baterií, rodinný dům ve Frýdlantu" style="width: 100%; padding: 14px 16px; border: 1px solid #85817a; border-radius: 6px; background: #ffffff; font: inherit; color: #171717; resize: vertical"></textarea></label>
+<button type="button" style="align-self: flex-start; min-height: 54px; padding: 0 28px; border: 0; border-radius: 6px; background: #f39423; color: #171717; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Odeslat poptávku</button>
+<p class="info" role="status" hidden style="margin: 0">Tohle je ukázka návrhu, formulář zatím nic neodesílá.</p>
+</form>
+</section>
+
+<footer style="border-top: 1px solid #cfccc6">
+<div style="max-width: 1320px; margin: 0 auto; padding: 40px clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; font-size: 15px">
+<img src="../img/logo.png" alt="Menimi Energy" style="width: 124px; height: auto">
+<p style="margin: 0">MENIMI ENERGY s.r.o., Ostravice č. p. 921, 739 14 Ostravice<br>IČ 01471911, DIČ CZ01471911</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="https://www.facebook.com/menimienergy">Facebook</a><a href="https://www.instagram.com/menimi.energy/">Instagram</a><a href="https://energie-zadarmo.cz/gdpr/">GDPR</a></div>
+</div>
+</footer>
+</div>
+</main>
+<script>
+{
+const q=s=>[...document.querySelectorAll(s)],menu=document.querySelector('.menu'),btn=document.querySelector('[data-menu]');
+const nastav=o=>{menu.hidden=!o;btn.textContent=o?'Zavřít':'Menu';btn.setAttribute('aria-expanded',o)};
+btn.addEventListener('click',()=>nastav(menu.hidden));
+menu.addEventListener('click',()=>nastav(false));
+q('[data-doba]').forEach(d=>d.addEventListener('click',()=>{d.closest('.scena').classList.toggle('noc',d.dataset.doba==='vecer');q('[data-doba]').forEach(b=>b.setAttribute('aria-pressed',b===d))}));
+document.querySelector('form').addEventListener('submit',e=>e.preventDefault());
+document.querySelector('form button').addEventListener('click',()=>{document.querySelector('.info').hidden=false});
+}
+</script>
+<script src="../lista.js" data-n="1"></script>
+</body>
+</html>

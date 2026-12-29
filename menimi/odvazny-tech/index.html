@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<!--
+  Energie zadarmo (MENIMI ENERGY s.r.o.) - Redesign UI Presentation
+  Version: 1.1.0
+  Description: Interactive presentation of 3 distinct responsive UI concepts
+               (Editorial, Bold Dark Tech, Swiss Bento) with direct hash routing
+               (#a, #b, #c), desktop/mobile preview toggle, and live logo uploader.
+-->
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Návrh 11 – Odvážný tech | Menimi Energy</title>
+
+  <!-- Google Fonts with verified full Czech diacritics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       GLOBAL RESET & PRESENTATION SHELL (v1.1.0)
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --shell-bg: #111317;
+      --shell-border: #262a33;
+      --shell-text: #f1f3f5;
+      --shell-muted: #9aa2b1;
+      --shell-accent: #f59e0b;
+    }
+
+    body {
+      background: #0b0d10;
+      color: var(--shell-text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top Presentation Bar */
+    .presentation-bar {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background: rgba(17, 19, 23, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--shell-border);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--shell-text);
+    }
+
+    .bar-badge {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .variant-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #181b22;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--shell-border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--shell-muted);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: #111317;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .bar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      background: #1b1f27;
+      color: var(--shell-text);
+      border: 1px solid var(--shell-border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: #4b5563;
+      background: #232833;
+    }
+
+    .ctrl-btn.active {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    #logoFileInput {
+      display: none;
+    }
+
+    /* Viewport Frame Container */
+    .preview-stage {
+      width: 100%;
+      min-height: calc(100vh - 58px);
+      display: flex;
+      justify-content: center;
+      transition: padding 0.3s ease;
+    }
+
+    .preview-stage.mobile-mode {
+      padding: 28px 16px 48px;
+      background: radial-gradient(circle at top, #1b202b 0%, #0b0d10 70%);
+    }
+
+    .viewport-wrapper {
+      width: 100%;
+      transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.3s ease, box-shadow 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    .preview-stage.mobile-mode .viewport-wrapper {
+      max-width: 390px;
+      border-radius: 36px;
+      border: 10px solid #1f242d;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+      height: 812px;
+      overflow-y: auto;
+    }
+
+    .design-view {
+      display: none;
+      width: 100%;
+    }
+
+    .design-view.active {
+      display: block;
+    }
+
+    /* Shared Logo Container */
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo-img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: none;
+    }
+
+    .brand-logo-svg {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .has-custom-logo .brand-logo-img {
+      display: block;
+    }
+
+    .has-custom-logo .brand-logo-svg {
+      display: none;
+    }
+
+    /* =========================================================================
+       DESIGN A: EDITORIAL & PRÉMIOVÝ (Teplý architektonický styl, Beskydy)
+       ========================================================================= */
+    .design-a {
+      --a-bg: #f6f4ef;
+      --a-surface: #ffffff;
+      --a-ink: #17201c;
+      --a-muted: #54615b;
+      --a-forest: #1b4332;
+      --a-sun: #c87d1e;
+      --a-line: #dedad0;
+      background: var(--a-bg);
+      color: var(--a-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    .design-a .a-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .design-a header {
+      border-bottom: 1px solid var(--a-line);
+      padding: 20px 0;
+    }
+
+    .design-a .a-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .design-a .a-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--a-muted);
+    }
+
+    .design-a .a-links a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .design-a .a-links a:hover {
+      color: var(--a-forest);
+    }
+
+    .design-a .a-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--a-forest);
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .design-a .a-btn:hover {
+      background: #133124;
+    }
+
+    .design-a .a-btn-outline {
+      background: transparent;
+      color: var(--a-ink);
+      border: 1px solid var(--a-ink);
+    }
+
+    .design-a .a-btn-outline:hover {
+      background: var(--a-ink);
+      color: #ffffff;
+    }
+
+    .design-a .a-hero {
+      padding: 72px 0 64px;
+      border-bottom: 1px solid var(--a-line);
+    }
+
+    .design-a .a-hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .design-a .a-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--a-sun);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .design-a h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(44px, 5.6vw, 76px);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+      color: var(--a-ink);
+    }
+
+    .design-a h1 em {
+      font-style: italic;
+      color: var(--a-forest);
+    }
+
+    .design-a .a-lead {
+      font-size: 17px;
+      color: var(--a-muted);
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+
+    .design-a .a-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .design-a .a-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 28px;
+      border-top: 1px solid var(--a-line);
+    }
+
+    .design-a .a-metric-val {
+      font-family: 'Instrument Serif', serif;
+      font-size: 36px;
+      line-height: 1;
+      color: var(--a-forest);
+      margin-bottom: 6px;
+    }
+
+    .design-a .a-metric-label {
+      font-size: 13px;
+      color: var(--a-muted);
+    }
+
+    .design-a .a-hero-visual {
+      background: linear-gradient(155deg, #214e3a 0%, #142c22 100%);
+      border-radius: 4px;
+      padding: 36px;
+      color: #f6f4ef;
+      position: relative;
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .design-a .a-visual-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      background-image: linear-gradient(to right, #ffffff 1px, transparent 1px),
+                        linear-gradient(to bottom, #ffffff 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .design-a .a-visual-top, .design-a .a-visual-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .design-a .a-pill {
+      display: inline-block;
+      border: 1px solid rgba(246, 244, 239, 0.35);
+      padding: 5px 12px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .design-a .a-quote-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 22px;
+      border-radius: 4px;
+    }
+
+    .design-a .a-section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--a-line);
+    }
+
+    .design-a .a-sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+    }
+
+    .design-a h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(34px, 4vw, 52px);
+      font-weight: 400;
+      line-height: 1.08;
+    }
+
+    .design-a .a-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .design-a .a-pillar {
+      border-top: 2px solid var(--a-forest);
+      padding-top: 22px;
+    }
+
+    .design-a .a-pillar-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--a-sun);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    .design-a .a-pillar h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .design-a .a-pillar p {
+      font-size: 15px;
+      color: var(--a-muted);
+    }
+
+    .design-a .a-ref-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .design-a .a-ref-card {
+      background: var(--a-surface);
+      border: 1px solid var(--a-line);
+      padding: 32px;
+      border-radius: 4px;
+    }
+
+    .design-a .a-ref-meta {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--a-forest);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .design-a .a-ref-card blockquote {
+      font-family: 'Instrument Serif', serif;
+      font-size: 24px;
+      line-height: 1.35;
+      margin-bottom: 18px;
+      color: var(--a-ink);
+    }
+
+    .design-a .a-price-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--a-surface);
+      border: 1px solid var(--a-line);
+    }
+
+    .design-a .a-price-table th,
+    .design-a .a-price-table td {
+      padding: 16px 22px;
+      text-align: left;
+      border-bottom: 1px solid var(--a-line);
+      font-size: 15px;
+    }
+
+    .design-a .a-price-table th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--a-muted);
+      background: #faf9f6;
+    }
+
+    .design-a .a-price-table td:last-child {
+      font-weight: 700;
+      color: var(--a-forest);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .design-a footer {
+      background: var(--a-ink);
+      color: #d8ddd9;
+      padding: 56px 0;
+    }
+
+    .design-a .a-footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+    }
+
+    .design-a footer h4 {
+      color: #ffffff;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+
+    .design-a footer p {
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* =========================================================================
+       DESIGN B: ODVÁŽNÝ TECH (Tmavý antracit, solární jantar, monitoring FVE)
+       ========================================================================= */
+    .design-b {
+      --b-bg: #0c0f14;
+      --b-surface: #141922;
+      --b-surface-2: #1a212d;
+      --b-border: #252f3f;
+      --b-text: #f3f6fa;
+      --b-muted: #93a1b5;
+      --b-amber: #f59e0b;
+      --b-green: #10b981;
+      background: var(--b-bg);
+      color: var(--b-text);
+      font-family: 'Manrope', sans-serif;
+      line-height: 1.6;
+    }
+
+    .design-b .b-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .design-b header {
+      border-bottom: 1px solid var(--b-border);
+      padding: 18px 0;
+    }
+
+    .design-b .b-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .design-b .b-links {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+      font-size: 14px;
+      color: var(--b-muted);
+      font-weight: 500;
+    }
+
+    .design-b .b-links a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .design-b .b-links a:hover {
+      color: var(--b-amber);
+    }
+
+    .design-b .b-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--b-amber);
+      color: #0c0f14;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .design-b .b-btn-ghost {
+      background: transparent;
+      color: var(--b-text);
+      border: 1px solid var(--b-border);
+    }
+
+    .design-b .b-hero {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--b-border);
+      background: radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.12), transparent 45%);
+    }
+
+    .design-b .b-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .design-b .b-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--b-amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: rgba(245, 158, 11, 0.08);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .design-b .b-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--b-green);
+      box-shadow: 0 0 8px var(--b-green);
+    }
+
+    .design-b h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(38px, 4.8vw, 62px);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .design-b .b-lead {
+      font-size: 17px;
+      color: var(--b-muted);
+      margin-bottom: 30px;
+      max-width: 520px;
+    }
+
+    .design-b .b-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Live Solar Telemetry Mockup Card */
+    .design-b .b-telemetry {
+      background: var(--b-surface);
+      border: 1px solid var(--b-border);
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .design-b .b-tel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--b-border);
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .design-b .b-tel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .design-b .b-tel-box {
+      background: var(--b-surface-2);
+      border: 1px solid var(--b-border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .design-b .b-tel-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--b-muted);
+      margin-bottom: 6px;
+    }
+
+    .design-b .b-tel-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .design-b .b-tel-val.amber { color: var(--b-amber); }
+    .design-b .b-tel-val.green { color: var(--b-green); }
+
+    .design-b .b-bars {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 110px;
+      padding: 12px 0 4px;
+    }
+
+    .design-b .b-bar {
+      background: linear-gradient(180deg, var(--b-amber) 0%, rgba(245, 158, 11, 0.25) 100%);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .design-b .b-section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--b-border);
+    }
+
+    .design-b h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 3.5vw, 42px);
+      margin-bottom: 12px;
+    }
+
+    .design-b .b-services {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .design-b .b-service-card {
+      background: var(--b-surface);
+      border: 1px solid var(--b-border);
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    .design-b .b-service-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .design-b .b-service-card p {
+      font-size: 14px;
+      color: var(--b-muted);
+    }
+
+    .design-b .b-pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 36px;
+    }
+
+    .design-b .b-price-card {
+      background: var(--b-surface);
+      border: 1px solid var(--b-border);
+      border-radius: 10px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .design-b .b-price-card.featured {
+      border-color: var(--b-amber);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, var(--b-surface) 100%);
+    }
+
+    .design-b .b-price-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--b-amber);
+      margin: 14px 0 8px;
+    }
+
+    .design-b footer {
+      padding: 48px 0;
+      color: var(--b-muted);
+      font-size: 14px;
+    }
+
+    /* =========================================================================
+       DESIGN C: ŠVÝCARSKÝ BENTO (Čistá mřížka, 4kroková osa, maximální přehled)
+       ========================================================================= */
+    .design-c {
+      --c-bg: #f4f5f7;
+      --c-card: #ffffff;
+      --c-ink: #111418;
+      --c-muted: #5a6270;
+      --c-accent: #e06d06;
+      --c-green: #15803d;
+      --c-border: #e1e5ec;
+      background: var(--c-bg);
+      color: var(--c-ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.55;
+    }
+
+    .design-c .c-container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .design-c header {
+      padding: 18px 0;
+      background: #ffffff;
+      border-bottom: 1px solid var(--c-border);
+    }
+
+    .design-c .c-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .design-c .c-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--c-muted);
+    }
+
+    .design-c .c-links a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .design-c .c-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--c-ink);
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .design-c .c-btn-accent {
+      background: var(--c-accent);
+      color: #ffffff;
+    }
+
+    .design-c .c-bento-hero {
+      padding: 36px 0 48px;
+    }
+
+    .design-c .c-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .design-c .c-tile {
+      background: var(--c-card);
+      border: 1px solid var(--c-border);
+      border-radius: 18px;
+      padding: 30px;
+    }
+
+    .design-c .c-tile-main {
+      grid-column: span 8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .design-c .c-tile-side {
+      grid-column: span 4;
+      background: #132a1e;
+      color: #ffffff;
+      border-color: #132a1e;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .design-c .c-tile-4 {
+      grid-column: span 4;
+    }
+
+    .design-c .c-tile-6 {
+      grid-column: span 6;
+    }
+
+    .design-c h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(36px, 4.5vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin: 16px 0 20px;
+    }
+
+    .design-c h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(26px, 3.2vw, 38px);
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .design-c .c-chip {
+      display: inline-block;
+      background: #fff4e8;
+      color: var(--c-accent);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .design-c .c-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .design-c .c-step {
+      background: var(--c-card);
+      border: 1px solid var(--c-border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .design-c .c-step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--c-ink);
+      color: #ffffff;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .design-c .c-step h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .design-c .c-step p {
+      font-size: 14px;
+      color: var(--c-muted);
+    }
+
+    .design-c footer {
+      background: #ffffff;
+      border-top: 1px solid var(--c-border);
+      padding: 40px 0;
+      margin-top: 48px;
+      font-size: 14px;
+      color: var(--c-muted);
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS (Mobile + Simulated Mobile Mode)
+       ========================================================================= */
+    @media (max-width: 900px) {
+      .design-a .a-hero-grid,
+      .design-a .a-pillars,
+      .design-a .a-ref-grid,
+      .design-a .a-footer-grid,
+      .design-b .b-hero-grid,
+      .design-b .b-services,
+      .design-b .b-pricing-grid,
+      .design-c .c-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .design-a .a-links,
+      .design-b .b-links,
+      .design-c .c-links {
+        display: none;
+      }
+
+      .design-c .c-tile-main,
+      .design-c .c-tile-side,
+      .design-c .c-tile-4,
+      .design-c .c-tile-6 {
+        grid-column: span 12;
+      }
+    }
+
+    /* Force mobile layout inside simulated mobile container */
+    .preview-stage.mobile-mode .a-hero-grid,
+    .preview-stage.mobile-mode .a-pillars,
+    .preview-stage.mobile-mode .a-ref-grid,
+    .preview-stage.mobile-mode .a-footer-grid,
+    .preview-stage.mobile-mode .a-metrics,
+    .preview-stage.mobile-mode .b-hero-grid,
+    .preview-stage.mobile-mode .b-services,
+    .preview-stage.mobile-mode .b-pricing-grid,
+    .preview-stage.mobile-mode .b-tel-grid,
+    .preview-stage.mobile-mode .c-steps {
+      grid-template-columns: 1fr !important;
+    }
+
+    .preview-stage.mobile-mode .a-links,
+    .preview-stage.mobile-mode .b-links,
+    .preview-stage.mobile-mode .c-links {
+      display: none !important;
+    }
+
+    .preview-stage.mobile-mode .c-tile-main,
+    .preview-stage.mobile-mode .c-tile-side,
+    .preview-stage.mobile-mode .c-tile-4,
+    .preview-stage.mobile-mode .c-tile-6 {
+      grid-column: span 12 !important;
+    }
+
+    .preview-stage.mobile-mode .a-hero-visual {
+      min-height: auto;
+    }
+  </style>
+</head>
+<body>
+<main class="preview-stage"><div class="viewport-wrapper">
+<section class="design-view design-b active" id="view-b" aria-label="Návrh 11">
+        <header>
+          <div class="b-container b-nav">
+            <a href="#" class="brand-logo-wrap">
+              <img class="brand-logo-img" alt="Logo Energie zadarmo" />
+              <span class="brand-logo-svg">
+                <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <rect width="36" height="36" rx="8" fill="#1a212d" stroke="#f59e0b" stroke-width="1.5"/>
+                  <path d="M20 7L11 20H18L16 29L25 16H18L20 7Z" fill="#f59e0b"/>
+                </svg>
+                <span>
+                  <strong style="display:block;font-family:'Space Grotesk',sans-serif;font-size:15px;color:#fff;">ENERGIE ZADARMO</strong>
+                  <small style="font-size:11px;color:#93a1b5;">MENIMI ENERGY • OSTRAVICE</small>
+                </span>
+              </span>
+            </a>
+            <ul class="b-links">
+              <li><a href="#b-sluzby">Technologie</a></li>
+              <li><a href="#b-cenik">Revize 2026</a></li>
+              <li><a href="#b-reference">Reference</a></li>
+              <li><a href="#b-kontakt">Kontakt</a></li>
+            </ul>
+            <a href="#b-kontakt" class="b-btn">Poptat FVE →</a>
+          </div>
+        </header>
+
+        <section class="b-hero">
+          <div class="b-container b-hero-grid">
+            <div>
+              <div class="b-tag"><span class="b-dot"></span> Oprávnění TIČR • Realizace v řádu týdnů</div>
+              <h1>Vlastní elektřina pod plnou kontrolou.</h1>
+              <p class="b-lead">
+                Fotovoltaika, bateriová úložiště a e-mobilita na klíč od lokálního týmu z Ostravice.
+                Vyřídíme ČEZ Distribuci, projekt i dotaci Nová zelená úsporám.
+              </p>
+              <div class="b-actions">
+                <a href="#b-kontakt" class="b-btn">Chci technický návrh zdarma</a>
+                <a href="#b-cenik" class="b-btn b-btn-ghost">Ceník revizí 2026</a>
+              </div>
+            </div>
+
+            <!-- Interactive-looking Telemetry Preview -->
+            <div class="b-telemetry">
+              <div class="b-tel-header">
+                <span style="font-weight:700;color:#fff;">Ukázka realizace: Pstruží (8,615 kWp)</span>
+                <span style="color:#10b981;font-weight:600;">● Online monitoring</span>
+              </div>
+              <div class="b-tel-grid">
+                <div class="b-tel-box">
+                  <div class="b-tel-label">Výkon FVE</div>
+                  <div class="b-tel-val amber">8,6 kWp</div>
+                </div>
+                <div class="b-tel-box">
+                  <div class="b-tel-label">Baterie</div>
+                  <div class="b-tel-val green">9,6 kWh</div>
+                </div>
+                <div class="b-tel-box">
+                  <div class="b-tel-label">Soběstačnost</div>
+                  <div class="b-tel-val">84 %</div>
+                </div>
+              </div>
+              <div style="font-size:12px;color:#93a1b5;margin-bottom:4px;">Denní křivka výroby (6:00 – 18:00)</div>
+              <div class="b-bars" aria-hidden="true">
+                <div class="b-bar" style="height:18%;"></div>
+                <div class="b-bar" style="height:32%;"></div>
+                <div class="b-bar" style="height:54%;"></div>
+                <div class="b-bar" style="height:74%;"></div>
+                <div class="b-bar" style="height:90%;"></div>
+                <div class="b-bar" style="height:100%;"></div>
+                <div class="b-bar" style="height:96%;"></div>
+                <div class="b-bar" style="height:82%;"></div>
+                <div class="b-bar" style="height:64%;"></div>
+                <div class="b-bar" style="height:44%;"></div>
+                <div class="b-bar" style="height:26%;"></div>
+                <div class="b-bar" style="height:12%;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="b-section" id="b-sluzby">
+          <div class="b-container">
+            <h2>Kompletní technický servis pod jednou střechou</h2>
+            <p style="color:var(--b-muted);max-width:600px;">Žádní anonymní obchodníci. Přijedeme osobně, zhodnotíme stav elektroinstalace a navrhneme funkční celek.</p>
+            <div class="b-services">
+              <div class="b-service-card">
+                <h3>01. Fotovoltaika</h3>
+                <p>Návrh a montáž FVE s bateriovým úložištěm optimalizovaným pro vaši reálnou spotřebu.</p>
+              </div>
+              <div class="b-service-card">
+                <h3>02. Dotace &amp; ČEZ</h3>
+                <p>Kompletní vyřízení připojení u ČEZ Distribuce, projektová dokumentace a žádost NZÚ.</p>
+              </div>
+              <div class="b-service-card">
+                <h3>03. E-mobilita</h3>
+                <p>Domácí dobíjecí stanice (wallboxy) propojené s přebytky z vaší solární elektrárny.</p>
+              </div>
+              <div class="b-service-card">
+                <h3>04. Servis &amp; Revize</h3>
+                <p>Pravidelné kontroly, diagnostika i revize FVE a dobíjecích stanic podle platných norem.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="b-section" id="b-cenik">
+          <div class="b-container">
+            <h2>Ceník revizí a servisu 2026</h2>
+            <p style="color:var(--b-muted);">Jasné podmínky: hodinová sazba 650 Kč, doprava 5,90 Kč/km, měsíční servisní dohled 199 Kč.</p>
+            <div class="b-pricing-grid">
+              <div class="b-price-card">
+                <div>
+                  <div style="font-size:12px;color:#93a1b5;text-transform:uppercase;">Jednorázová revize</div>
+                  <h3 style="margin-top:6px;font-size:20px;">Revize FVE do 10,80 kWp</h3>
+                  <div class="b-price-num">6 000 Kč</div>
+                  <p style="font-size:14px;color:var(--b-muted);">Kompletní revize mikrozdroje. Výrobny nad 10,90 kWp naceníme individuálně. Revize DS samostatně 4 000 Kč.</p>
+                </div>
+              </div>
+              <div class="b-price-card featured">
+                <div>
+                  <div style="font-size:12px;color:#fbbf24;text-transform:uppercase;font-weight:700;">Nejčastější volba</div>
+                  <h3 style="margin-top:6px;font-size:20px;">Servis + Revize FVE (4 roky)</h3>
+                  <div class="b-price-num">9 900 Kč</div>
+                  <p style="font-size:14px;color:var(--b-muted);">Důkladná servisní kontrola celého systému včetně pravidelné zákonné revize FVE 1× za 4 roky.</p>
+                </div>
+              </div>
+              <div class="b-price-card">
+                <div>
+                  <div style="font-size:12px;color:#93a1b5;text-transform:uppercase;">Preventivní balíček</div>
+                  <h3 style="margin-top:6px;font-size:20px;">Kontrola FVE a DS (2 roky)</h3>
+                  <div class="b-price-num">5 200 Kč</div>
+                  <p style="font-size:14px;color:var(--b-muted);">Pravidelná kontrola elektrárny i dobíjecí stanice 1× za 2 roky. Servis + revize DS (4 roky): 4 800 Kč.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="b-section" id="b-reference">
+          <div class="b-container">
+            <h2>Ověřené reference z našeho kraje</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:28px;">
+              <div class="b-service-card">
+                <div style="color:#fbbf24;font-size:12px;font-weight:700;margin-bottom:8px;">ALEŠ MATOUŠEK • FVE + BATERIE + WALLBOX</div>
+                <p style="color:#e2e8f0;">„Servis byl kompletní od poradenství, instalace, vyřízení dotace, korespondence s ČEZem až po zprovoznění appky. Pan Menšík mi ještě opravil drobnou závadu na domácí elektroinstalaci.“</p>
+              </div>
+              <div class="b-service-card">
+                <div style="color:#fbbf24;font-size:12px;font-weight:700;margin-bottom:8px;">RODINA KUBICZKOVÝCH • PSTRUŽÍ (8,615 kWp)</div>
+                <p style="color:#e2e8f0;">„Děkujeme manželům Menšíkovým a jejich týmu za profesionální realizaci FV systému 8,615 kW s baterií 9,6 kWh.“</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer id="b-kontakt">
+          <div class="b-container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;">
+            <div>
+              <strong style="color:#fff;">MENIMI ENERGY s.r.o.</strong> • Vysněná č.p. 921, 739 14 Ostravice • IČ: 01471911
+            </div>
+            <div>
+              <strong style="color:#fbbf24;">+420 774 408 693</strong> &nbsp;|&nbsp; office@menimi.cz &nbsp;|&nbsp; energie-zadarmo.cz
+            </div>
+          </div>
+        </footer>
+      </section>
+</div></main>
+<script src="../lista.js" data-n="11"></script>
+</body>
+</html>
