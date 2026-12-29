@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klientská prezentace návrhů | MENIMI ENERGY — energie-zadarmo.cz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bar-bg: #111317;
+      --bar-surface: #1A1E25;
+      --bar-border: rgba(255, 255, 255, 0.1);
+      --stage-bg: #1B1E24;
+      --ink: #F5F6F8;
+      --ink-muted: #9BA3B0;
+      --amber: #EE982C;
+      --amber-soft: rgba(238, 152, 44, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--stage-bg);
+      color: var(--ink);
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* Top Presentation Toolbar */
+    .toolbar {
+      min-height: 64px;
+      background: var(--bar-bg);
+      border-bottom: 1px solid var(--bar-border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(238, 152, 44, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--amber);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .brand-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* Segmented Proposal Switcher */
+    .switcher {
+      display: flex;
+      align-items: center;
+      background: var(--bar-surface);
+      border: 1px solid var(--bar-border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .switch-btn {
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .switch-btn:hover {
+      color: var(--ink);
+    }
+
+    .switch-btn.active {
+      background: var(--amber);
+      color: #111317;
+    }
+
+    /* Right Controls */
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .viewport-group {
+      display: flex;
+      background: var(--bar-surface);
+      border: 1px solid var(--bar-border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .vp-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .vp-btn:hover {
+      color: var(--ink);
+    }
+
+    .vp-btn.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .tool-btn {
+      border: 1px solid var(--bar-border);
+      background: var(--bar-surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .tool-btn:hover {
+      border-color: rgba(238, 152, 44, 0.6);
+      background: #222730;
+    }
+
+    .tool-btn.active {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    /* Concept Info Drawer Bar */
+    .info-bar {
+      background: #171A20;
+      border-bottom: 1px solid var(--bar-border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .info-bar.hidden {
+      display: none;
+    }
+
+    .info-content {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13.5px;
+      color: #D2D6DE;
+      line-height: 1.5;
+    }
+
+    .info-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid rgba(238, 152, 44, 0.35);
+      padding: 3px 9px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .info-close {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .info-close:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Preview Stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(238, 152, 44, 0.06), transparent 55%),
+        var(--stage-bg);
+      transition: padding 0.28s ease;
+    }
+
+    .stage.framed {
+      padding: 20px 16px;
+    }
+
+    .frame-shell {
+      width: 100%;
+      height: 100%;
+      background: #FFFFFF;
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage.framed .frame-shell {
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.55);
+    }
+
+    .frame-shell.tablet {
+      width: 768px;
+      max-width: 100%;
+    }
+
+    .frame-shell.mobile {
+      width: 390px;
+      max-width: 100%;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #FFFFFF;
+    }
+
+    /* Responsive Toolbar */
+    @media (max-width: 1380px) {
+      .brand-sub {
+        display: none;
+      }
+
+      .toolbar {
+        gap: 10px;
+        padding: 10px 14px;
+      }
+
+      .switch-btn {
+        padding: 7px 11px;
+        font-size: 12.5px;
+      }
+    }
+
+    @media (max-width: 1160px) {
+      .viewport-group {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .toolbar {
+        flex-wrap: wrap;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .brand-meta {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .switcher {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      .switch-btn {
+        flex: 1 0 auto;
+        font-size: 12px;
+        padding: 7px 10px;
+      }
+
+      .controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .info-bar {
+        padding: 10px 14px;
+      }
+
+      .info-content {
+        font-size: 12.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="toolbar">
+      <div class="brand-meta">
+        <div class="brand-mark">ME</div>
+        <div>
+          <div class="brand-title">Návrhy nového webu energie-zadarmo.cz</div>
+          <div class="brand-sub">MENIMI ENERGY s.r.o. · Ukázka grafických směrů (UI)</div>
+        </div>
+      </div>
+
+      <nav class="switcher" aria-label="Výběr grafického návrhu">
+        <button type="button" class="switch-btn active" data-id="1">01 · Architektonický</button>
+        <button type="button" class="switch-btn" data-id="2">02 · Tmavý High-Tech</button>
+        <button type="button" class="switch-btn" data-id="3">03 · Sluneční Editorial</button>
+      </nav>
+
+      <div class="controls">
+        <div class="viewport-group" role="group" aria-label="Velikost náhledu">
+          <button type="button" class="vp-btn active" data-vp="desktop" title="Desktop">Desktop</button>
+          <button type="button" class="vp-btn" data-vp="tablet" title="Tablet 768px">Tablet</button>
+          <button type="button" class="vp-btn" data-vp="mobile" title="Mobil 390px">Mobil</button>
+        </div>
+
+        <button type="button" class="tool-btn active" id="infoToggle">Info o konceptu</button>
+        <a href="./navrh-1-architektonicky.html" target="_blank" rel="noopener" class="tool-btn" id="openLink">Otevřít samostatně ↗</a>
+      </div>
+    </header>
+
+    <div class="info-bar" id="infoBar">
+      <div class="info-content">
+        <span class="info-badge" id="infoBadge">Koncept 01</span>
+        <span id="infoText"></span>
+      </div>
+      <button type="button" class="info-close" id="infoClose" aria-label="Skrýt popisek">×</button>
+    </div>
+
+    <main class="stage" id="stage">
+      <div class="frame-shell" id="frameShell">
+        <iframe id="previewFrame" src="./navrh-1-architektonicky.html" title="Náhled návrhu webu energie-zadarmo.cz"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const proposals = {
+        '1': {
+          file: './navrh-1-architektonicky.html',
+          badge: '01 · Architektonický',
+          text: 'Čistý švýcarský minimalismus na světlém slonovinovém podkladu s ostrými konturami a Bento mřížkou služeb. Působí maximálně profesionálně, vzdušně a nadčasově — ideální pro majitele moderních novostaveb.'
+        },
+        '2': {
+          file: './navrh-2-technologicky.html',
+          badge: '02 · Tmavý High-Tech',
+          text: 'Tmavý prémiový design inspirovaný špičkovými energetickými značkami s interaktivním přepínačem služeb (vyzkoušejte záložky FVE / E-mobilita / Rozvaděče / Servis). Zdůrazňuje preciznost, technologie a moderní náskok.'
+        },
+        '3': {
+          file: './navrh-3-editorial.html',
+          badge: '03 · Sluneční Editorial',
+          text: 'Hřejivý magazínový styl s výraznou patkovou typografií, přírodními tóny a důrazem na rodinný příběh z Beskyd od roku 2013. Buduje silnou lidskou důvěru a osobní vztah se zákazníkem.'
+        }
+      };
+
+      const frame = document.getElementById('previewFrame');
+      const openLink = document.getElementById('openLink');
+      const infoBar = document.getElementById('infoBar');
+      const infoBadge = document.getElementById('infoBadge');
+      const infoText = document.getElementById('infoText');
+      const infoToggle = document.getElementById('infoToggle');
+      const infoClose = document.getElementById('infoClose');
+      const stage = document.getElementById('stage');
+      const frameShell = document.getElementById('frameShell');
+
+      function selectProposal(id) {
+        const p = proposals[id];
+        if (!p) return;
+        document.querySelectorAll('.switch-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.id === id);
+        });
+        frame.src = p.file;
+        openLink.href = p.file;
+        infoBadge.textContent = p.badge;
+        infoText.textContent = p.text;
+      }
+
+      document.querySelectorAll('.switch-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectProposal(btn.dataset.id));
+      });
+
+      document.querySelectorAll('.vp-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const vp = btn.dataset.vp;
+          document.querySelectorAll('.vp-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          frameShell.classList.remove('tablet', 'mobile');
+          if (vp === 'desktop') {
+            stage.classList.remove('framed');
+          } else {
+            stage.classList.add('framed');
+            frameShell.classList.add(vp);
+          }
+        });
+      });
+
+      infoToggle.addEventListener('click', () => {
+        const isHidden = infoBar.classList.toggle('hidden');
+        infoToggle.classList.toggle('active', !isHidden);
+      });
+
+      infoClose.addEventListener('click', () => {
+        infoBar.classList.add('hidden');
+        infoToggle.classList.remove('active');
+      });
+
+      selectProposal('1');
+    })();
+  </script>
+</body>
+</html>

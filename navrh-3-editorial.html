@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MENIMI ENERGY — Návrh 03: Teplý sluneční editorial | energie-zadarmo.cz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F3EC;
+      --sand: #EDE7DA;
+      --sand-deep: #E2DAC9;
+      --surface: #FCFBF7;
+      --forest: #1A231E;
+      --forest-soft: #243029;
+      --ink: #1A231E;
+      --ink-secondary: #48524C;
+      --ink-muted: #6C756F;
+      --border: #DAD2C2;
+      --amber: #D98600;
+      --amber-bright: #EE982C;
+      --amber-tint: #F7EAD0;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --container: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    .serif {
+      font-family: 'Fraunces', Georgia, serif;
+      font-optical-sizing: auto;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-optical-sizing: auto;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--forest);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Refined Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 243, 236, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 82px;
+      gap: 24px;
+    }
+
+    .brand-logo img {
+      height: 44px;
+      width: auto;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-link {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--forest);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .btn-forest {
+      background: var(--forest);
+      color: #F6F3EC;
+    }
+
+    .btn-forest:hover {
+      background: #28362E;
+      transform: translateY(-1px);
+    }
+
+    .btn-amber {
+      background: var(--amber-bright);
+      color: var(--forest);
+    }
+
+    .btn-amber:hover {
+      background: var(--amber);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--forest);
+      border-color: #BDB4A2;
+    }
+
+    .btn-outline:hover {
+      background: var(--sand);
+      border-color: var(--forest);
+    }
+
+    .btn-lg {
+      padding: 16px 32px;
+      font-size: 15.5px;
+    }
+
+    /* Mobile toggle */
+    .mobile-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--forest);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px 24px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer a {
+      display: block;
+      padding: 12px 0;
+      font-size: 16px;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+      color: var(--forest);
+    }
+
+    .mobile-drawer a:last-of-type {
+      border-bottom: none;
+      margin-bottom: 12px;
+    }
+
+    /* Editorial Hero */
+    .hero {
+      padding: 64px 0 40px;
+    }
+
+    .hero-top {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 5.6vw, 72px);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .hero-lead {
+      font-size: 18.5px;
+      color: var(--ink-secondary);
+      max-width: 620px;
+      margin: 0 auto 32px;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .hero-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 70px rgba(26, 35, 30, 0.12);
+      aspect-ratio: 16 / 9;
+      background: var(--sand);
+    }
+
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-story-strip {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      background: rgba(252, 251, 247, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius-md);
+      padding: 18px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .story-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--forest);
+    }
+
+    .story-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    /* Section Commons */
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4vw, 48px);
+      margin-bottom: 18px;
+    }
+
+    /* Story & Honesty Split */
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 64px;
+      align-items: center;
+    }
+
+    .story-text p {
+      font-size: 17px;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+      line-height: 1.72;
+    }
+
+    .story-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-big {
+      font-family: 'Fraunces', serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--forest);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .meta-label {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .pull-quote-card {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 44px 40px;
+      position: relative;
+    }
+
+    .pull-quote-mark {
+      font-family: 'Fraunces', serif;
+      font-size: 72px;
+      line-height: 0.6;
+      color: var(--amber);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .pull-quote-card blockquote {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(22px, 2.3vw, 27px);
+      font-style: italic;
+      line-height: 1.42;
+      color: var(--forest);
+      margin-bottom: 22px;
+    }
+
+    .pull-quote-caption {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Editorial Service Rows */
+    .services-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .service-rows {
+      margin-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: center;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .row-num {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      font-style: italic;
+      color: var(--amber);
+      align-self: start;
+      padding-top: 6px;
+    }
+
+    .row-content h3 {
+      font-size: clamp(26px, 2.6vw, 34px);
+      margin-bottom: 12px;
+    }
+
+    .row-content p {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      max-width: 520px;
+      margin-bottom: 18px;
+      line-height: 1.68;
+    }
+
+    .row-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-warm {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--forest);
+      background: var(--sand);
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+
+    .row-thumb {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--border);
+      background: var(--sand);
+    }
+
+    .row-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .service-row:hover .row-thumb img {
+      transform: scale(1.03);
+    }
+
+    .row-price-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .price-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14.5px;
+    }
+
+    .price-line:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .price-line strong {
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      color: var(--forest);
+    }
+
+    .extra-warm-card {
+      margin-top: 40px;
+      background: var(--amber-tint);
+      border: 1px solid #E5CFA0;
+      border-radius: var(--radius-md);
+      padding: 32px 36px;
+    }
+
+    .extra-warm-card h4 {
+      font-family: 'Fraunces', serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--forest);
+      margin-bottom: 14px;
+    }
+
+    .extra-warm-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px 24px;
+      list-style: none;
+      font-size: 14.5px;
+      color: #463A22;
+    }
+
+    .extra-warm-list li::before {
+      content: '— ';
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    /* 5 Journey Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 44px;
+    }
+
+    .step-card {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 30px 26px;
+    }
+
+    .step-card.wide {
+      grid-column: span 2;
+      background: var(--forest);
+      color: #F6F3EC;
+      border-color: var(--forest);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .step-card.wide h3 {
+      color: #F6F3EC;
+    }
+
+    .step-card.wide p {
+      color: #CDD3CE;
+    }
+
+    .step-index {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--amber);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .step-card h3 {
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    /* Testimonials */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      margin-top: 48px;
+      align-items: stretch;
+    }
+
+    .editorial-quote {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .editorial-quote blockquote {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(19px, 2vw, 23px);
+      line-height: 1.5;
+      color: var(--forest);
+    }
+
+    .quote-by {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .quote-name {
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--forest);
+    }
+
+    .quote-loc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .gallery-mini-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .mini-photo {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .mini-photo img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .mini-photo figcaption {
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Deep Forest Contact Band */
+    .contact-band {
+      background: var(--forest);
+      color: #F6F3EC;
+      border-radius: var(--radius-lg);
+      padding: 56px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    .contact-band h2 {
+      color: #F6F3EC;
+    }
+
+    .contact-band p {
+      color: #C4CEC7;
+    }
+
+    .contact-info-block {
+      margin-top: 32px;
+      display: grid;
+      gap: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 26px;
+    }
+
+    .c-row-label {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber-bright);
+      margin-bottom: 4px;
+    }
+
+    .c-row-name {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      color: #F6F3EC;
+    }
+
+    .c-row-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14.5px;
+      color: #D9E0DB;
+      margin-top: 2px;
+    }
+
+    .c-row-links a:hover {
+      color: var(--amber-bright);
+    }
+
+    .warm-form {
+      background: #FCFBF7;
+      color: var(--ink);
+      border-radius: var(--radius-md);
+      padding: 34px;
+    }
+
+    .warm-form h3 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .warm-form p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+
+    .f-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .f-field {
+      margin-bottom: 14px;
+    }
+
+    .f-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+
+    .f-field input,
+    .f-field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid #CFC7B6;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .f-field input:focus,
+    .f-field textarea:focus {
+      border-color: var(--amber);
+    }
+
+    .f-field textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .warm-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin: 14px 0 20px;
+      cursor: pointer;
+    }
+
+    .warm-check input {
+      margin-top: 3px;
+      accent-color: var(--amber);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Editorial Footer */
+    .site-footer {
+      background: #141B17;
+      color: #B7C0BA;
+      padding: 56px 0 32px;
+      margin-top: 72px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand img {
+      height: 44px;
+      width: auto;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      color: #9DA8A0;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber-bright);
+      margin-bottom: 14px;
+    }
+
+    .footer-col a,
+    .footer-col span {
+      display: block;
+      font-size: 14px;
+      color: #B7C0BA;
+      margin-bottom: 9px;
+    }
+
+    .footer-col a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 24px;
+      font-size: 13px;
+      color: #88948C;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 999;
+      background: var(--forest);
+      color: #F6F3EC;
+      border: 1px solid var(--amber);
+      border-left: 4px solid var(--amber-bright);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 14px;
+      max-width: 380px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .story-grid,
+      .service-row,
+      .quotes-grid,
+      .contact-band {
+        grid-template-columns: 1fr;
+      }
+
+      .service-row {
+        gap: 20px;
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .step-card.wide {
+        grid-column: span 2;
+      }
+
+      .extra-warm-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .main-nav,
+      .header-cta {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .header-inner {
+        height: 70px;
+      }
+
+      .hero {
+        padding: 40px 0 24px;
+      }
+
+      .hero-story-strip {
+        position: static;
+        border-radius: 0 0 var(--radius-md) var(--radius-md);
+        padding: 14px 18px;
+        border-top: none;
+      }
+
+      .hero-frame {
+        aspect-ratio: auto;
+      }
+
+      .hero-frame img {
+        aspect-ratio: 16 / 10;
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+
+      .steps-grid,
+      .extra-warm-list,
+      .gallery-mini-row,
+      .f-pair,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step-card.wide {
+        grid-column: span 1;
+      }
+
+      .pull-quote-card,
+      .editorial-quote,
+      .contact-band,
+      .warm-form,
+      .extra-warm-card {
+        padding: 26px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#uvod" class="brand-logo" aria-label="MENIMI ENERGY">
+        <img src="./assets/logo-menimi-light.png" alt="MENIMI ENERGY logo">
+      </a>
+
+      <nav class="main-nav" aria-label="Hlavní navigace">
+        <a href="#pribeh" class="nav-link">O nás</a>
+        <a href="#sluzby" class="nav-link">Fotovoltaika</a>
+        <a href="#sluzby" class="nav-link">Služby</a>
+        <a href="#reference" class="nav-link">Reference</a>
+        <a href="#kontakt" class="nav-link">Kontakt</a>
+      </nav>
+
+      <a href="#kontakt" class="btn btn-forest header-cta">Domluvit schůzku</a>
+
+      <button class="mobile-toggle" type="button" id="mobileToggle" aria-label="Otevřít menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#pribeh">O nás</a>
+      <a href="#sluzby">Fotovoltaika a služby</a>
+      <a href="#cesta">Jak pracujeme</a>
+      <a href="#reference">Reference</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="#kontakt" class="btn btn-forest" style="width:100%;">Domluvit schůzku</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Editorial Hero -->
+    <section class="hero" id="uvod">
+      <div class="container">
+        <div class="hero-top">
+          <span class="hero-kicker">MENIMI ENERGY · Ostravice v Beskydech</span>
+          <h1>Energie ze slunce od <em>rodinné firmy</em> z Beskyd.</h1>
+          <p class="hero-lead">
+            Poctivá řemeslná práce, osobní setkání přímo u vašeho domu a kompletní servis od návrhu fotovoltaiky přes dotaci Nová zelená úsporám až po dlouhodobou péči.
+          </p>
+          <div class="hero-actions">
+            <a href="#kontakt" class="btn btn-amber btn-lg">Nezávazně se potkat</a>
+            <a href="#sluzby" class="btn btn-outline btn-lg">Co všechno děláme</a>
+          </div>
+        </div>
+
+        <div class="hero-frame">
+          <img src="./assets/hero-editorial.png" alt="Rodinný dům ze dřeva a kamene s fotovoltaickými panely v podhůří Beskyd při západu slunce">
+          <div class="hero-story-strip">
+            <span class="story-pill"><span class="story-dot"></span>Od roku 2013 v oboru elektro</span>
+            <span class="story-pill"><span class="story-dot"></span>Ostravice &amp; Moravskoslezský kraj</span>
+            <span class="story-pill"><span class="story-dot"></span>Osobní přístup bez call centra</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story & Honesty -->
+    <section class="section" id="pribeh">
+      <div class="container story-grid">
+        <div class="story-text">
+          <span class="section-kicker">Náš příběh</span>
+          <h2 class="section-title">Elektro a energii řešíme lidsky a na rovinu</h2>
+          <p>
+            Začínali jsme v roce 2013 kompletní výstavbou rodinných domů. V roce 2017 jsme se naplno zaměřili na elektroinstalace a solární systémy a v roce 2019 jsme dokončili první fotovoltaickou elektrárnu.
+          </p>
+          <p>
+            Dnes se soustředíme především na realizace fotovoltaických elektráren na klíč, e-mobilitu a zakázkové rozvaděče AC/DC. Vždy se s vámi nejdříve osobně sejdeme, abychom navrhli řešení, které dává technický i ekonomický smysl.
+          </p>
+          <div class="story-meta-row">
+            <div>
+              <div class="meta-big">2013</div>
+              <div class="meta-label">Založení rodinné firmy</div>
+            </div>
+            <div>
+              <div class="meta-big">24 měs.</div>
+              <div class="meta-label">Záruční servis zdarma</div>
+            </div>
+            <div>
+              <div class="meta-big">v týdnech</div>
+              <div class="meta-label">Obvyklá doba realizace</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="pull-quote-card">
+          <span class="pull-quote-mark">“</span>
+          <blockquote>
+            Pokud pro vaši zakázku nemáme kapacitu, raději vám doporučíme jinou společnost, než abychom získali zálohu a nechali vás čekat.
+          </blockquote>
+          <div class="pull-quote-caption">Náš slib férovosti · MENIMI ENERGY</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Horizontal Editorial Service Rows -->
+    <section class="section services-section" id="sluzby">
+      <div class="container">
+        <span class="section-kicker">Naše služby</span>
+        <h2 class="section-title">Vše potřebné pro vaši energetickou nezávislost</h2>
+
+        <div class="service-rows">
+          <article class="service-row">
+            <div class="row-num">01</div>
+            <div class="row-content">
+              <h3>Fotovoltaika na klíč</h3>
+              <p>
+                Navrhneme optimální řešení pro vaši nemovitost, vyřídíme povolení od ČEZ Distribuce, zpracujeme projektovou dokumentaci i podklady pro dotaci Nová zelená úsporám a zaškolíme vás do mobilní aplikace.
+              </p>
+              <div class="row-tags">
+                <span class="tag-warm">Rodinné domy</span>
+                <span class="tag-warm">Bateriová úložiště</span>
+                <span class="tag-warm">Dotace NZÚ</span>
+                <span class="tag-warm">ČEZ Distribuce</span>
+              </div>
+            </div>
+            <div class="row-thumb">
+              <img src="./assets/hero-architektonicky.png" alt="Fotovoltaická elektrárna na rodinném domě">
+            </div>
+          </article>
+
+          <article class="service-row">
+            <div class="row-num">02</div>
+            <div class="row-content">
+              <h3>Ekomobilita a wallboxy</h3>
+              <p>
+                Dodáváme a odborně montujeme chytré dobíjecí stanice pro elektromobily, které dokáží efektivně využívat vyrobenou elektřinu z vaší solární elektrárny.
+              </p>
+              <div class="row-tags">
+                <span class="tag-warm">Domácí dobíjení</span>
+                <span class="tag-warm">Více dobíjecích bodů</span>
+                <span class="tag-warm">Napojení na FVE</span>
+              </div>
+            </div>
+            <div class="row-thumb">
+              <img src="./assets/service-wallbox.png" alt="Domácí wallbox na dřevěné stěně carportu">
+            </div>
+          </article>
+
+          <article class="service-row">
+            <div class="row-num">03</div>
+            <div class="row-content">
+              <h3>Rozvaděče AC / DC</h3>
+              <p>
+                Důležitá součást každé bezpečné fotovoltaické elektrárny. Připravujeme přehledně zapojené a certifikované rozvaděče pro AC i DC stranu s ohledem na snadný servis a revize.
+              </p>
+              <div class="row-tags">
+                <span class="tag-warm">AC i DC ochrana</span>
+                <span class="tag-warm">Čisté provedení</span>
+                <span class="tag-warm">Prověřené komponenty</span>
+              </div>
+            </div>
+            <div class="row-thumb">
+              <img src="./assets/service-rozvadec.png" alt="Technická místnost s AC/DC rozvaděčem">
+            </div>
+          </article>
+
+          <article class="service-row">
+            <div class="row-num">04</div>
+            <div class="row-content">
+              <h3>Servis, revize a dohled</h3>
+              <p>
+                Pro bezproblémový a bezpečný provoz nabízíme 24měsíční záruční servis zdarma (vzdálený dohled, nastavení baterie léto/zima, telefonická podpora Po–Pá 8:00–17:00) i výhodné pozáruční balíčky.
+              </p>
+              <div class="row-tags">
+                <span class="tag-warm">Vzdálený dohled</span>
+                <span class="tag-warm">Pravidelné revize</span>
+                <span class="tag-warm">Ceny bez DPH</span>
+              </div>
+            </div>
+            <div class="row-price-panel">
+              <div class="price-line"><span>Premium servis</span><strong>199 Kč / měs.</strong></div>
+              <div class="price-line"><span>Standard servis (2 roky)</span><strong>5 200 Kč</strong></div>
+              <div class="price-line"><span>Revize servis (4 roky)</span><strong>9 900 Kč</strong></div>
+              <div class="price-line"><span>Servis wallboxů (4 roky)</span><strong>4 800 Kč</strong></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="extra-warm-card">
+          <h4>Naše další elektro a energetické služby</h4>
+          <ul class="extra-warm-list">
+            <li>Elektro a energetické poradenství</li>
+            <li>Kompletní projektová dokumentace elektro</li>
+            <li>Jednání s distributorem a úřady</li>
+            <li>Realizace elektroměrových pilířů</li>
+            <li>Realizace elektro přípojek</li>
+            <li>Provedení kompletní elektroinstalace</li>
+            <li>Realizace EZS</li>
+            <li>Vzduchotechnika s rekuperací tepla</li>
+            <li>Vyřízení dotace Nová zelená úsporám</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Steps Journey -->
+    <section class="section" id="cesta">
+      <div class="container">
+        <span class="section-kicker">Co získáte</span>
+        <h2 class="section-title">Pět kroků ke klidné vlastní elektřině</h2>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-index">Krok první</span>
+            <h3>Osobní prohlídka</h3>
+            <p>Potkáme se přímo u vašeho domu, vyslechneme vaše potřeby a navrhneme řešení na míru.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-index">Krok druhý</span>
+            <h3>Projekt a povolení</h3>
+            <p>Zpracujeme dokumentaci, vyřídíme připojení u ČEZ Distribuce i podklady k dotaci NZÚ.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-index">Krok třetí</span>
+            <h3>Čistá realizace</h3>
+            <p>S důrazem na řemeslnou kvalitu a dodržení domluvené ceny bez doúčtování.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-index">Krok čtvrtý</span>
+            <h3>Předání a aplikace</h3>
+            <p>Systém spustíme, otestujeme a naučíme vás jednoduše sledovat výrobu v telefonu.</p>
+          </div>
+          <div class="step-card wide">
+            <div>
+              <span class="step-index" style="color:var(--amber-bright);">Krok pátý</span>
+              <h3>Dlouhodobá péče a klidný spánek</h3>
+              <p>Instalací naše práce nekončí. Po dobu 24 měsíců máte záruční servis zdarma a i poté se na nás můžete spolehnout s pravidelnými revizemi, úpravou nastavení baterií nebo přidáním wallboxu.</p>
+            </div>
+            <div style="margin-top:22px;">
+              <a href="#kontakt" class="btn btn-amber">Začít nezávaznou konzultací →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials & Beskydy Gallery -->
+    <section class="section" id="reference" style="padding-top: 24px;">
+      <div class="container">
+        <span class="section-kicker">Hlasy zákazníků</span>
+        <h2 class="section-title">Spokojenost, kterou dokládají konkrétní domy</h2>
+
+        <div class="quotes-grid">
+          <article class="editorial-quote">
+            <blockquote>
+              „Fotovoltaiku s baterkami a nabíječkou jsem u nich poptal a všechno proběhlo bez problému, rychle a opravdu jsem se nemusel o nic starat. Servis od nich byl kompletní od poradenství, instalace, vyřízení dotace, vedení korespondence s ČEZem až po zprovoznění appky. Pan Menšík mi ještě i doma opravil drobnou závadu na mé elektroinstalaci, takže za mě opravdu jednička.“
+            </blockquote>
+            <div class="quote-by">
+              <div>
+                <div class="quote-name">Aleš Matoušek</div>
+                <div class="quote-loc">Pstruží · dobíjecí stanice (2 body)</div>
+              </div>
+              <span class="tag-warm">9,6 kWp · 10,65 kWh</span>
+            </div>
+          </article>
+
+          <article class="editorial-quote" style="background: var(--sand);">
+            <blockquote>
+              „Osobní přístup, čistá práce a hlavně dodržení domluvené ceny bez jakéhokoli dodatečného doúčtování.“
+            </blockquote>
+            <div class="quote-by">
+              <div>
+                <div class="quote-name">Zdeněk Kubiczek</div>
+                <div class="quote-loc">Pstruží · rodinný dům</div>
+              </div>
+              <span class="tag-warm" style="background: var(--surface);">8,615 kW · 9,6 kWh</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="gallery-mini-row">
+          <figure class="mini-photo">
+            <img src="./assets/hero-editorial.png" alt="Realizace FVE Ostravice">
+            <figcaption><span>Ostravice</span><span>Beskydy</span></figcaption>
+          </figure>
+          <figure class="mini-photo">
+            <img src="./assets/service-wallbox.png" alt="Realizace FVE a wallbox Pstruží">
+            <figcaption><span>Pstruží</span><span>FVE + Wallbox</span></figcaption>
+          </figure>
+          <figure class="mini-photo">
+            <img src="./assets/service-rozvadec.png" alt="Rozvaděč a technologie Frýdlant nad Ostravicí">
+            <figcaption><span>Frýdlant n. Ostr.</span><span>AC/DC</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Band -->
+    <section class="section" id="kontakt" style="padding-top: 24px;">
+      <div class="container">
+        <div class="contact-band">
+          <div>
+            <span class="section-kicker" style="color:var(--amber-bright);">Kontakt</span>
+            <h2 class="section-title">Zastavte se na slovo, nebo nám rovnou napište</h2>
+            <p style="font-size: 16.5px; margin-top: 12px;">
+              Rádi s vámi osobně probereme možnosti fotovoltaiky, dobíjení vozu nebo elektroinstalace pro váš dům.
+            </p>
+
+            <div class="contact-info-block">
+              <div>
+                <div class="c-row-label">Technický kontakt</div>
+                <div class="c-row-name">Ing. Miroslav Menšík, MBA</div>
+                <div class="c-row-links">
+                  <a href="tel:+420774408693">+420 774 408 693</a>
+                  <a href="mailto:office@menimi.cz">office@menimi.cz</a>
+                </div>
+              </div>
+              <div>
+                <div class="c-row-label">Kancelář</div>
+                <div class="c-row-name">Mgr. Nikola Menšíková</div>
+                <div class="c-row-links">
+                  <a href="tel:+420774996722">+420 774 996 722</a>
+                  <a href="mailto:office@menimi.cz">office@menimi.cz</a>
+                </div>
+              </div>
+              <div>
+                <div class="c-row-label">Adresa</div>
+                <div class="c-row-links"><span>Ostravice č.p. 921, 739 14 Ostravice · IČO 01471911</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="warm-form">
+            <h3>Nezávazná poptávka</h3>
+            <p>Zanechte nám pár informací a ozveme se vám s návrhem termínu.</p>
+
+            <form id="inquiryForm">
+              <div class="f-pair">
+                <div class="f-field">
+                  <label for="e-name">Jméno</label>
+                  <input type="text" id="e-name" placeholder="Jana Nováková" required>
+                </div>
+                <div class="f-field">
+                  <label for="e-contact">Telefon / E-mail</label>
+                  <input type="text" id="e-contact" placeholder="+420 ..." required>
+                </div>
+              </div>
+
+              <div class="f-field">
+                <label for="e-city">Obec / místo instalace</label>
+                <input type="text" id="e-city" placeholder="Např. Pstruží, Ostravice...">
+              </div>
+
+              <div class="f-field">
+                <label for="e-msg">S čím vám můžeme pomoci?</label>
+                <textarea id="e-msg" placeholder="Fotovoltaika, wallbox, rozvaděč nebo revize..."></textarea>
+              </div>
+
+              <label class="warm-check">
+                <input type="checkbox" required checked>
+                <span>Souhlasím se zpracováním údajů pro účely vyřízení poptávky (GDPR).</span>
+              </label>
+
+              <button type="submit" class="btn btn-forest btn-lg" style="width:100%;">Odeslat zprávu</button>
+              <p style="font-size:12px; color:var(--ink-muted); text-align:center; margin:12px 0 0;">Ukázka grafického návrhu (UI) — v této fázi neodesílá skutečná data.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="./assets/logo-menimi-dark.png" alt="MENIMI ENERGY">
+          <p>Rodinná firma z Ostravice v Beskydech. Solární energie, e-mobilita, rozvaděče AC/DC a osobní servis od roku 2013.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Služby</h4>
+          <a href="#sluzby">Fotovoltaika na klíč</a>
+          <a href="#sluzby">Ekomobilita a wallboxy</a>
+          <a href="#sluzby">Rozvaděče AC/DC</a>
+          <a href="#sluzby">Servis a revize</a>
+        </div>
+        <div class="footer-col">
+          <h4>O nás</h4>
+          <a href="#pribeh">Náš příběh</a>
+          <a href="#cesta">Co získáte</a>
+          <a href="#reference">Reference</a>
+          <a href="#kontakt" class="ui-demo-link">GDPR</a>
+        </div>
+        <div class="footer-col">
+          <h4>MENIMI ENERGY s.r.o.</h4>
+          <span>Ostravice č.p. 921</span>
+          <span>739 14 Ostravice</span>
+          <span>IČO: 01471911</span>
+          <span>DIČ: CZ01471911</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 MENIMI ENERGY s.r.o. · energie-zadarmo.cz</span>
+        <div style="display:flex; gap:18px;">
+          <a href="https://www.facebook.com/menimienergy" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.instagram.com/menimi.energy/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const mobileToggle = document.getElementById('mobileToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const toast = document.getElementById('toast');
+      let toastTimer;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 4200);
+      }
+
+      mobileToggle.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mobileDrawer.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.getElementById('inquiryForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        showToast('Ukázka grafického návrhu (UI) — formulář v této fázi neodesílá data.');
+      });
+
+      document.querySelectorAll('.ui-demo-link').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          showToast('Ukázka grafického návrhu (UI) — odkaz bude napojen ve finální verzi webu.');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

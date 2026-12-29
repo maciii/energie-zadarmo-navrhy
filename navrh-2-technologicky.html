@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MENIMI ENERGY — Návrh 02: Tmavý prémiový High-Tech | energie-zadarmo.cz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090B0F;
+      --bg-elevated: #0E1218;
+      --surface: #121720;
+      --surface-hover: #171D28;
+      --ink: #F8FAFC;
+      --ink-secondary: #B1BAC7;
+      --ink-muted: #7C8798;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --amber: #F2A030;
+      --amber-bright: #FFB648;
+      --amber-soft: rgba(242, 160, 48, 0.12);
+      --amber-border: rgba(242, 160, 48, 0.35);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --container: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Floating Glass Header */
+    .header-wrap {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0 20px;
+    }
+
+    .site-header {
+      max-width: 1240px;
+      margin: 0 auto;
+      background: rgba(9, 11, 15, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0 20px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-logo img {
+      height: 38px;
+      width: auto;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-phone {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      transition: color 0.2s;
+    }
+
+    .header-phone:hover {
+      color: var(--amber);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, var(--amber-bright), #D98614);
+      color: #090B0F;
+      box-shadow: 0 8px 28px rgba(242, 160, 48, 0.28);
+    }
+
+    .btn-amber:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 34px rgba(242, 160, 48, 0.42);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-lg {
+      padding: 14px 26px;
+      font-size: 15px;
+    }
+
+    /* Mobile Toggle */
+    .mobile-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      max-width: 1240px;
+      margin: 8px auto 0;
+      background: rgba(14, 18, 24, 0.96);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px 20px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer a {
+      display: block;
+      padding: 11px 0;
+      font-size: 15px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-drawer a:last-of-type {
+      border-bottom: none;
+      margin-bottom: 12px;
+    }
+
+    /* Full-Bleed Cinematic Hero */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-top: 132px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(95deg, rgba(9, 11, 15, 0.88) 0%, rgba(9, 11, 15, 0.50) 44%, rgba(9, 11, 15, 0.08) 100%),
+        linear-gradient(180deg, rgba(9, 11, 15, 0.42) 0%, rgba(9, 11, 15, 0.04) 40%, rgba(9, 11, 15, 0.90) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-bottom: 48px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(242, 160, 48, 0.12);
+      border: 1px solid var(--amber-border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber-bright);
+      margin-bottom: 24px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber-bright);
+      box-shadow: 0 0 10px var(--amber-bright);
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 76px);
+      font-weight: 700;
+      line-height: 1.02;
+      max-width: 780px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #FFFFFF 0%, #FFD082 55%, var(--amber) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: #CDD4DF;
+      max-width: 560px;
+      line-height: 1.65;
+      margin-bottom: 34px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Bottom Hero Live Spec Bar */
+    .spec-bar {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--border);
+      background: rgba(9, 11, 15, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .spec-cell {
+      padding: 20px 22px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .spec-cell:last-child {
+      border-right: none;
+    }
+
+    .spec-k {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .spec-v {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Sections */
+    .section {
+      padding: 96px 0;
+      position: relative;
+    }
+
+    .section-glow {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-glow::before {
+      content: '';
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 160, 48, 0.11) 0%, rgba(242, 160, 48, 0) 70%);
+      top: -260px;
+      right: -200px;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      max-width: 720px;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 17px;
+      color: var(--ink-secondary);
+      max-width: 580px;
+      line-height: 1.65;
+    }
+
+    /* Interactive Service Showcase Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 40px 0 28px;
+      padding: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: fit-content;
+    }
+
+    .tab-btn {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--amber);
+      color: #090B0F;
+      box-shadow: 0 6px 20px rgba(242, 160, 48, 0.28);
+    }
+
+    .showcase-panel {
+      display: none;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 36px;
+      align-items: stretch;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+    }
+
+    .showcase-panel.active {
+      display: grid;
+    }
+
+    .panel-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .panel-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--amber);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .panel-copy h3 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .panel-copy p {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .tech-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .tech-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14.5px;
+      color: #DCE2EB;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .tech-list li::before {
+      content: '▸';
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .panel-media {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      min-height: 340px;
+      position: relative;
+    }
+
+    .panel-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .panel-media-tag {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      background: rgba(9, 11, 15, 0.84);
+      border: 1px solid var(--amber-border);
+      backdrop-filter: blur(10px);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--amber-bright);
+    }
+
+    /* Service Pricing Grid inside Tab 4 */
+    .pricing-stack {
+      display: grid;
+      gap: 14px;
+      height: 100%;
+      align-content: center;
+    }
+
+    .price-card-dark {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .price-card-dark.featured {
+      border-color: var(--amber-border);
+      background: linear-gradient(135deg, rgba(242, 160, 48, 0.12), rgba(14, 18, 24, 0.95));
+    }
+
+    .price-card-dark h4 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .price-card-dark span {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .price-amount {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .price-amount strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      color: var(--amber-bright);
+    }
+
+    /* Secondary Services Grid */
+    .extra-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .extra-item {
+      padding: 16px 18px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .extra-item span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--amber);
+    }
+
+    /* 5 Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--amber);
+      border-radius: var(--radius-md);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--amber-border);
+    }
+
+    .pillar-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--amber);
+    }
+
+    .pillar-card h3 {
+      font-size: 19px;
+      line-height: 1.25;
+    }
+
+    .pillar-card p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* Case Studies / Reviews */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .case-head {
+      padding: 20px 28px;
+      background: rgba(255, 255, 255, 0.025);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .case-loc {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .case-spec {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--amber-bright);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .case-body {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 24px;
+    }
+
+    .case-quote {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #E2E8F0;
+    }
+
+    .case-author {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .case-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .locations-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .loc-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .loc-chip strong {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+    }
+
+    .loc-chip span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--amber);
+    }
+
+    /* Contact Terminal */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 36px;
+      background: linear-gradient(180deg, var(--surface) 0%, var(--bg-elevated) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 44px;
+    }
+
+    .lead-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .lead-card-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+
+    .lead-card-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lead-card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .lead-card-links a:hover {
+      color: var(--amber-bright);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 7px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: rgba(9, 11, 15, 0.72);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #5D6777;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(242, 160, 48, 0.14);
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .check-dark {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin: 16px 0 22px;
+      cursor: pointer;
+    }
+
+    .check-dark input {
+      margin-top: 3px;
+      accent-color: var(--amber);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .form-disclaimer {
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 56px 0 32px;
+      background: #06080B;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 36px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand img {
+      height: 40px;
+      width: auto;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .footer-col a,
+    .footer-col span {
+      display: block;
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 9px;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--amber-bright);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 24px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 999;
+      background: #141922;
+      color: #F8FAFC;
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 14px;
+      max-width: 380px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .pillars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .spec-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .spec-cell {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .showcase-panel.active,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .extra-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .header-wrap {
+        top: 10px;
+        padding: 0 12px;
+      }
+
+      .site-header {
+        height: 60px;
+        padding: 0 14px;
+      }
+
+      .brand-logo img {
+        height: 32px;
+      }
+
+      .main-nav,
+      .header-phone,
+      .header-actions .btn {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 120px;
+      }
+
+      .spec-grid,
+      .pillars-grid,
+      .cases-grid,
+      .locations-bar,
+      .extra-grid,
+      .form-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .spec-cell {
+        border-right: none;
+        padding: 14px 20px;
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+
+      .tab-bar {
+        width: 100%;
+      }
+
+      .tab-btn {
+        flex: 1 1 calc(50% - 6px);
+        text-align: center;
+        font-size: 13.5px;
+        padding: 10px 12px;
+      }
+
+      .showcase-panel,
+      .contact-wrap {
+        padding: 24px;
+      }
+
+      .price-card-dark {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .price-amount {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glass Header -->
+  <div class="header-wrap">
+    <header class="site-header">
+      <a href="#uvod" class="brand-logo" aria-label="MENIMI ENERGY">
+        <img src="./assets/logo-menimi-dark.png" alt="MENIMI ENERGY logo">
+      </a>
+
+      <nav class="main-nav" aria-label="Hlavní navigace">
+        <a href="#uvod" class="nav-link">Úvod</a>
+        <a href="#sluzby" class="nav-link">Fotovoltaika</a>
+        <a href="#sluzby" class="nav-link">Další služby</a>
+        <a href="#proc-my" class="nav-link">Principy</a>
+        <a href="#reference" class="nav-link">Reference</a>
+        <a href="#kontakt" class="nav-link">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+420774408693" class="header-phone">+420 774 408 693</a>
+        <a href="#kontakt" class="btn btn-amber">Nezávazná poptávka</a>
+        <button class="mobile-toggle" type="button" id="mobileToggle" aria-label="Otevřít menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#uvod">Úvod</a>
+      <a href="#sluzby">Fotovoltaika a služby</a>
+      <a href="#proc-my">Co získáte</a>
+      <a href="#reference">Reference</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="#kontakt" class="btn btn-amber" style="width:100%;">Nezávazná poptávka</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Full-Bleed Cinematic Dark Hero -->
+    <section class="hero" id="uvod">
+      <div class="hero-bg">
+        <img src="./assets/hero-technologicky.png" alt="Moderní horský dům s matně černou fotovoltaickou střechou a dobíjením elektromobilu při soumraku">
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-eyebrow">
+          <span class="pulse-dot"></span>
+          MENIMI ENERGY · Beskydy od roku 2013
+        </div>
+        <h1>Vlastní energie.<br><span>Nulové starosti.</span></h1>
+        <p class="hero-sub">
+          Precizní fotovoltaické elektrárny, chytré wallboxy a zakázkové rozvaděče AC/DC. Navrhneme, vyřídíme dotaci i ČEZ Distribuce a dlouhodobě pohlídáme váš provoz.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#kontakt" class="btn btn-amber btn-lg">Poptat technické řešení →</a>
+          <a href="#sluzby" class="btn btn-glass btn-lg">Prozkoumat systémy</a>
+        </div>
+      </div>
+
+      <div class="spec-bar">
+        <div class="container" style="padding:0;">
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <span class="spec-k">01 · Výroba</span>
+              <span class="spec-v">FVE na klíč</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-k">02 · Akumulace</span>
+              <span class="spec-v">Bateriová úložiště</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-k">03 · Mobilita</span>
+              <span class="spec-v">Wallboxy 11–22 kW</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-k">04 · Hardware</span>
+              <span class="spec-v">Vlastní AC/DC rozvaděče</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-k">05 · Provoz</span>
+              <span class="spec-v">Dohled a servis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Service Showcase Tabs -->
+    <section class="section section-glow" id="sluzby">
+      <div class="container">
+        <span class="eyebrow">Technologické portfolio</span>
+        <h2 class="section-title">Čtyři pilíře moderní domácí energetiky</h2>
+        <p class="section-desc">
+          Vyberte oblast a prohlédněte si rozsah realizace, technické provedení i navazující péči po předání elektrárny.
+        </p>
+
+        <div class="tab-bar" role="tablist" aria-label="Výběr služby">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="fve">Fotovoltaika</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="emobilita">E-mobilita</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="rozvadece">Rozvaděče AC/DC</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="servis">Servis &amp; Dohled</button>
+        </div>
+
+        <!-- Tab 1: FVE -->
+        <div class="showcase-panel active" id="panel-fve" role="tabpanel">
+          <div class="panel-copy">
+            <div>
+              <div class="panel-code">Systém 01 · Realizace na klíč</div>
+              <h3>Fotovoltaické elektrárny pro rodinné domy</h3>
+              <p>
+                Získávání energie ze Slunce je nejefektivnější cestou, jak dlouhodobě snížit účty za elektřinu. Každý systém dimenzujeme individuálně po osobní návštěvě přímo u vaší nemovitosti.
+              </p>
+              <ul class="tech-list">
+                <li>Kompletní projektová dokumentace elektro a posouzení střechy</li>
+                <li>Veškerá komunikace a povolení od ČEZ Distribuce, a.s.</li>
+                <li>Zpracování podkladů pro dotaci Nová zelená úsporám</li>
+                <li>Instalace v řádu týdnů a zaškolení do mobilní aplikace</li>
+              </ul>
+            </div>
+            <div>
+              <a href="#kontakt" class="btn btn-amber">Chci návrh FVE na míru →</a>
+            </div>
+          </div>
+          <div class="panel-media">
+            <img src="./assets/hero-technologicky.png" alt="Fotovoltaický systém na rodinném domě">
+            <div class="panel-media-tag">Pstruží · 9,6 kWp / aku 10,65 kWh</div>
+          </div>
+        </div>
+
+        <!-- Tab 2: E-mobilita -->
+        <div class="showcase-panel" id="panel-emobilita" role="tabpanel">
+          <div class="panel-copy">
+            <div>
+              <div class="panel-code">Systém 02 · Chytré nabíjení</div>
+              <h3>Ekomobilita a domácí wallboxy</h3>
+              <p>
+                Dodání a certifikovaná montáž dobíjecích stanic pro elektromobily plně integrovaných s vaší domácí elektroinstalací a fotovoltaickou elektrárnou.
+              </p>
+              <ul class="tech-list">
+                <li>Nabíjení vozu přímo z přebytků vlastní solární elektrárny</li>
+                <li>Možnost jednoho i více dobíjecích bodů u domu nebo carportu</li>
+                <li>Bezpečné jištění a dynamické řízení výkonu bez přetížení hlavního jističe</li>
+                <li>Servisní balíček pro dobíjecí stanice (4 800 Kč / 4 roky bez DPH)</li>
+              </ul>
+            </div>
+            <div>
+              <a href="#kontakt" class="btn btn-amber">Poptat wallbox →</a>
+            </div>
+          </div>
+          <div class="panel-media">
+            <img src="./assets/service-wallbox.png" alt="Domácí wallbox charger pro elektromobil">
+            <div class="panel-media-tag">Wallbox · Integrace s FVE</div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Switchboards -->
+        <div class="showcase-panel" id="panel-rozvadece" role="tabpanel">
+          <div class="panel-copy">
+            <div>
+              <div class="panel-code">Systém 03 · Bezpečnost instalace</div>
+              <h3>Rozvaděče pro AC i DC stranu</h3>
+              <p>
+                Kvalitní rozvaděč je srdcem bezpečnosti každé fotovoltaické elektrárny. Navrhujeme, osazujeme a zapojujeme přehledné rozvaděče z prověřených komponent.
+              </p>
+              <ul class="tech-list">
+                <li>Přesné dimenzování přepěťových ochran a jisticích prvků</li>
+                <li>Čistá kabeláž a srozumitelné značení pro budoucí revize</li>
+                <li>Kompletní soulad s aktuálními normami a požadavky distributora</li>
+                <li>Možnost samostatné dodávky elektroměrových pilířů a přípojek</li>
+              </ul>
+            </div>
+            <div>
+              <a href="#kontakt" class="btn btn-amber">Poptat rozvaděč AC/DC →</a>
+            </div>
+          </div>
+          <div class="panel-media">
+            <img src="./assets/service-rozvadec.png" alt="AC/DC rozvaděč a hybridní střídač">
+            <div class="panel-media-tag">Technická místnost · AC / DC ochrana</div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Service -->
+        <div class="showcase-panel" id="panel-servis" role="tabpanel">
+          <div class="panel-copy">
+            <div>
+              <div class="panel-code">Systém 04 · Dlouhodobá podpora</div>
+              <h3>Záruční i pozáruční servis a revize</h3>
+              <p>
+                Každý systém od nás má <strong>24 měsíců záručního servisu zdarma</strong> — včetně vzdáleného dohledu, sezónního nastavení baterií (léto/zima) a telefonické podpory Po–Pá 8:00–17:00.
+              </p>
+              <ul class="tech-list">
+                <li>Pravidelná kontrola provozních parametrů a bezpečnosti</li>
+                <li>Rychlá technická podpora přímo od našich odborníků</li>
+                <li>Transparentní ceník pozáručních balíčků bez skrytých poplatků</li>
+              </ul>
+            </div>
+            <div>
+              <a href="#kontakt" class="btn btn-amber">Objednat servis nebo revizi →</a>
+            </div>
+          </div>
+          <div class="pricing-stack">
+            <div class="price-card-dark featured">
+              <div>
+                <h4>Premium servis</h4>
+                <span>Průběžný dohled a přednostní podpora</span>
+              </div>
+              <div class="price-amount">
+                <strong>199 Kč</strong>
+                <span>/ měsíc</span>
+              </div>
+            </div>
+            <div class="price-card-dark">
+              <div>
+                <h4>Standard servis</h4>
+                <span>Komplexní kontrola funkčnosti a nastavení</span>
+              </div>
+              <div class="price-amount">
+                <strong>5 200 Kč</strong>
+                <span>/ 2 roky</span>
+              </div>
+            </div>
+            <div class="price-card-dark">
+              <div>
+                <h4>Revize servis</h4>
+                <span>Periodická revize FVE systému</span>
+              </div>
+              <div class="price-amount">
+                <strong>9 900 Kč</strong>
+                <span>/ 4 roky</span>
+              </div>
+            </div>
+            <div class="price-card-dark">
+              <div>
+                <h4>Servis dobíjecích stanic</h4>
+                <span>Kontrola wallboxů pro elektromobily</span>
+              </div>
+              <div class="price-amount">
+                <strong>4 800 Kč</strong>
+                <span>/ 4 roky</span>
+              </div>
+            </div>
+            <div class="mono" style="font-size:11.5px; color:var(--ink-muted); padding-left:4px;">Uvedené ceny jsou bez DPH (ceník 2026).</div>
+          </div>
+        </div>
+
+        <!-- Additional Services -->
+        <div class="extra-grid">
+          <div class="extra-item"><span>+</span>Elektro a energetické poradenství</div>
+          <div class="extra-item"><span>+</span>Projektová dokumentace elektro</div>
+          <div class="extra-item"><span>+</span>Jednání s distributorem a úřady</div>
+          <div class="extra-item"><span>+</span>Elektroměrové pilíře a přípojky</div>
+          <div class="extra-item"><span>+</span>Kompletní elektroinstalace a EZS</div>
+          <div class="extra-item"><span>+</span>Vzduchotechnika s rekuperací tepla</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Pillars -->
+    <section class="section" id="proc-my" style="background: var(--bg-elevated); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div class="container">
+        <span class="eyebrow">Principy spolupráce</span>
+        <h2 class="section-title">Pět zásad, které nás odlišují od velkých obchodníků</h2>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-num">01</div>
+            <h3>Nemusíte se o nic starat</h3>
+            <p>Návrh, projekt, povolení ČEZ Distribuce i podklady pro dotaci NZÚ řešíme jako jeden celek.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">02</div>
+            <h3>Osobní setkání na místě</h3>
+            <p>Každý dům projdeme osobně, navrhneme ideální řešení a realizujeme obvykle v řádu týdnů.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">03</div>
+            <h3>Férovost nad zálohy</h3>
+            <p>Když nemáme kapacitu, raději doporučíme jinou firmu, než bychom vzali zálohu a nechali vás čekat.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">04</div>
+            <h3>Vše vyřídíme za vás</h3>
+            <p>Korespondence, spuštění elektrárny i nastavení mobilní aplikace jsou plně v naší režii.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">05</div>
+            <h3>Dlouhodobá péče</h3>
+            <p>Zajišťujeme servis, revize, rozšiřování o e-mobilitu i poradenství po celou životnost systému.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies & References -->
+    <section class="section" id="reference">
+      <div class="container">
+        <span class="eyebrow">Ověřené realizace</span>
+        <h2 class="section-title">Reálné výsledky. Reální zákazníci z Beskyd.</h2>
+
+        <div class="cases-grid">
+          <article class="case-card">
+            <div class="case-head">
+              <span class="case-loc">Případová studie · Pstruží</span>
+              <span class="case-spec">9,6 kWp · 10,65 kWh</span>
+            </div>
+            <div class="case-body">
+              <p class="case-quote">
+                „Fotovoltaiku s baterkami a nabíječkou jsem u nich poptal a všechno proběhlo bez problému, rychle a opravdu jsem se nemusel o nic starat. Servis od nich byl kompletní od poradenství, instalace, vyřízení dotace, vedení korespondence s ČEZem až po zprovoznění appky. Pan Menšík mi ještě i doma opravil drobnou závadu na mé elektroinstalaci.“
+              </p>
+              <div>
+                <div class="case-author">Aleš Matoušek</div>
+                <div class="case-meta">FV systém + baterie + dobíjecí stanice (2 body)</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-head">
+              <span class="case-loc">Případová studie · Pstruží</span>
+              <span class="case-spec">8,615 kW · 9,6 kWh</span>
+            </div>
+            <div class="case-body">
+              <p class="case-quote">
+                „Skvělý osobní přístup od prvního kontaktu, čistá a precizní montáž na domě a stoprocentní dodržení domluvené ceny bez jakéhokoli dodatečného doúčtování. Přesně tak si představuji profesionální firmu.“
+              </p>
+              <div>
+                <div class="case-author">Zdeněk Kubiczek</div>
+                <div class="case-meta">FV systém s bateriovým úložištěm, rodinný dům</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="locations-bar">
+          <div class="loc-chip"><strong>Ostravice</strong><span>FVE</span></div>
+          <div class="loc-chip"><strong>Pstruží</strong><span>FVE + Wallbox</span></div>
+          <div class="loc-chip"><strong>Frýdlant n. Ostr.</strong><span>FVE</span></div>
+          <div class="loc-chip"><strong>Žichlínek</strong><span>FVE</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Terminal -->
+    <section class="section" id="kontakt" style="padding-top: 24px;">
+      <div class="container">
+        <div class="contact-wrap">
+          <div>
+            <span class="eyebrow">Přímý kontakt</span>
+            <h2 class="section-title" style="font-size: clamp(28px, 3.2vw, 38px);">Proberme váš projekt bez call centra</h2>
+            <p class="section-desc" style="font-size: 15.5px;">
+              Mluvíte přímo s majiteli a techniky rodinné firmy z Ostravice.
+            </p>
+
+            <div class="lead-card">
+              <div class="lead-card-role">Technické řešení &amp; realizace</div>
+              <div class="lead-card-name">Ing. Miroslav Menšík, MBA</div>
+              <div class="lead-card-links">
+                <a href="tel:+420774408693">+420 774 408 693</a>
+                <a href="mailto:office@menimi.cz">office@menimi.cz</a>
+              </div>
+            </div>
+
+            <div class="lead-card">
+              <div class="lead-card-role">Kancelář &amp; dotační servis</div>
+              <div class="lead-card-name">Mgr. Nikola Menšíková</div>
+              <div class="lead-card-links">
+                <a href="tel:+420774996722">+420 774 996 722</a>
+                <a href="mailto:office@menimi.cz">office@menimi.cz</a>
+              </div>
+            </div>
+          </div>
+
+          <form id="inquiryForm">
+            <div class="form-grid">
+              <div class="field" style="margin-bottom:0;">
+                <label for="h-name">Jméno</label>
+                <input type="text" id="h-name" placeholder="Jan Novák" required>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="h-contact">Telefon / E-mail</label>
+                <input type="text" id="h-contact" placeholder="+420 ..." required>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:14px;">
+              <label for="h-topic">Předmět poptávky</label>
+              <input type="text" id="h-topic" value="Fotovoltaika na klíč + baterie">
+            </div>
+
+            <div class="field">
+              <label for="h-msg">Poznámka k objektu</label>
+              <textarea id="h-msg" placeholder="Lokalita, typ střechy, případný zájem o wallbox nebo rozvaděč..."></textarea>
+            </div>
+
+            <label class="check-dark">
+              <input type="checkbox" required checked>
+              <span>Souhlasím se zpracováním údajů pro účely nezávazné poptávky (GDPR).</span>
+            </label>
+
+            <button type="submit" class="btn btn-amber btn-lg" style="width:100%;">Odeslat poptávku →</button>
+            <p class="form-disclaimer">Ukázka grafického návrhu (UI) — formulář v této fázi neodesílá skutečná data.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="./assets/logo-menimi-dark.png" alt="MENIMI ENERGY">
+          <p>Fotovoltaika, e-mobilita, rozvaděče AC/DC a odborný servis. Rodinná firma z Ostravice od roku 2013.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Systémy</h4>
+          <a href="#sluzby">Fotovoltaika</a>
+          <a href="#sluzby">E-mobilita / Wallboxy</a>
+          <a href="#sluzby">Rozvaděče AC/DC</a>
+          <a href="#sluzby">Servis a revize</a>
+        </div>
+        <div class="footer-col">
+          <h4>Navigace</h4>
+          <a href="#proc-my">Principy</a>
+          <a href="#reference">Reference</a>
+          <a href="#kontakt">Kontakt</a>
+          <a href="#kontakt" class="ui-demo-link">GDPR</a>
+        </div>
+        <div class="footer-col">
+          <h4>Společnost</h4>
+          <span>MENIMI ENERGY s.r.o.</span>
+          <span>Ostravice č.p. 921, 739 14</span>
+          <span>IČO: 01471911</span>
+          <span>DIČ: CZ01471911</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 MENIMI ENERGY s.r.o. · energie-zadarmo.cz</span>
+        <div style="display:flex; gap:18px;">
+          <a href="https://www.facebook.com/menimienergy" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.instagram.com/menimi.energy/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const mobileToggle = document.getElementById('mobileToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const toast = document.getElementById('toast');
+      let toastTimer;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 4200);
+      }
+
+      mobileToggle.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mobileDrawer.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Service Tabs
+      const tabs = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.showcase-panel');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.tab;
+          tabs.forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          panels.forEach(p => p.classList.remove('active'));
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          document.getElementById('panel-' + target).classList.add('active');
+        });
+      });
+
+      document.getElementById('inquiryForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        showToast('Ukázka grafického návrhu (UI) — formulář v této fázi neodesílá data.');
+      });
+
+      document.querySelectorAll('.ui-demo-link').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          showToast('Ukázka grafického návrhu (UI) — odkaz bude napojen ve finální verzi webu.');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
