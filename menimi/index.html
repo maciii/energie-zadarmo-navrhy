@@ -29,6 +29,9 @@ body{margin:0;background:#fff;color:#171717;font:17px/1.5 'Hanken Grotesk','Sego
 .karty img{width:100%;height:auto;border:1px solid #cfccc6;border-radius:6px;margin-bottom:16px}
 .karty a:hover img{border-color:#171717}
 .karty strong{font-size:23px;font-weight:600;line-height:1.25;margin-bottom:4px}
+.skupina{margin:clamp(36px,5vw,64px) 0 0;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:#5c5c5c}
+.skupina + .karty{margin-top:18px}
+.karty img.foto{height:220px;object-fit:cover}
 .navrh h1,.navrh h2,.navrh h3{text-wrap:balance}.navrh p{text-wrap:pretty}
 .na a{color:#171717}.nb a{color:#1a1a1a}.nc a{color:#14233b}
 .row:hover{background:#f5f4f2}
@@ -51,12 +54,25 @@ summary{cursor:pointer}
 <nav aria-label="Návrhy"><a href="#a">A<span class="dlouhe">&nbsp;– Horizont</span></a><a href="#b">B<span class="dlouhe">&nbsp;– Čtyři panely</span></a><a href="#c">C<span class="dlouhe">&nbsp;– Den s elektrárnou</span></a></nav></div>
 <main class="prehled" id="prehled-obsah">
 <img src="img/logo.png" alt="Menimi Energy" style="width:180px;height:auto;display:block">
-<h1>Tři návrhy nového webu</h1>
-<p>Otevřete si každý z nich na počítači i na mobilu. Přepínat můžete kdykoli v horní liště. Jde o ukázku vzhledu, texty i fotky se ještě doladí a formuláře nic neodesílají.</p>
+<h1>Všechny návrhy nového webu</h1>
+<p>Otevřete si každý z nich na počítači i na mobilu. Jde o ukázku vzhledu, texty i fotky se ještě doladí a formuláře nic neodesílají.</p>
+<h2 class="skupina">Návrhy A–C</h2>
 <div class="karty">
 <a href="#a"><img src="img/nahled-a.jpg" alt="Náhled návrhu A" width="1440" height="960"><strong>Návrh A – Horizont</strong><span>Klasický čistý web. Bílá plocha, velké fotografie a výhled na Beskydy.</span></a>
 <a href="#b"><img src="img/nahled-b.jpg" alt="Náhled návrhu B" width="1440" height="960"><strong>Návrh B – Čtyři panely</strong><span>Výrazný web postavený na motivu loga, čtyři díly a záře uprostřed.</span></a>
 <a href="#c"><img src="img/nahled-c.jpg" alt="Náhled návrhu C" width="1440" height="960"><strong>Návrh C – Den s elektrárnou</strong><span>Přátelský ilustrovaný web, který ukáže, jak elektrárna doma funguje.</span></a>
+</div>
+<h2 class="skupina">Návrhy 1–3</h2>
+<div class="karty">
+<a href="navrh-1-svetly/"><img class="foto" src="assets/dum-pstruzi.jpg" alt="Náhled návrhu 1"><strong>Návrh 1 – Světlý čistý</strong><span>Hodně vzduchu, přesná typografie, zlatá jen jako akcent.</span></a>
+<a href="navrh-2-foto/"><img class="foto" src="assets/panely5.jpg" alt="Náhled návrhu 2"><strong>Návrh 2 – Fotografie realizací</strong><span>Velké skutečné fotky střech a domů z Beskyd.</span></a>
+<a href="navrh-3-tmavy/"><img class="foto" src="assets/sidlo.jpg" alt="Náhled návrhu 3"><strong>Návrh 3 – Tmavší prémiový</strong><span>Tmavší plochy, techničtější dojem, zlatá jako přesný akcent.</span></a>
+</div>
+<h2 class="skupina">Původní návrhy 01–03</h2>
+<div class="karty">
+<a href="../navrh-1-architektonicky.html"><img class="foto" src="../assets/hero-architektonicky.png" alt="Náhled návrhu 01"><strong>Návrh 01 – Architektonický</strong><span>Světlý minimalismus, ostré kontury a přehledná mřížka služeb.</span></a>
+<a href="../navrh-2-technologicky.html"><img class="foto" src="../assets/hero-technologicky.png" alt="Náhled návrhu 02"><strong>Návrh 02 – Tmavý High-Tech</strong><span>Tmavý prémiový směr s důrazem na technologie a přesnost.</span></a>
+<a href="../navrh-3-editorial.html"><img class="foto" src="../assets/hero-editorial.png" alt="Náhled návrhu 03"><strong>Návrh 03 – Sluneční Editorial</strong><span>Hřejivý magazínový styl a rodinný příběh z Beskyd.</span></a>
 </div>
 </main>
 

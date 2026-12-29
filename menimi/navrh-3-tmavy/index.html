@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Návrh 3 — MENIMI ENERGY | Energie zadarmo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+  <div class="preview-bar">
+    <span>Návrh 3 · Tmavší prémiový · grafický náhled, ne funkční web</span>
+    <a href="../index.html">Zpět na srovnání</a>
+  </div>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="logo" href="index.html"><img src="../assets/logo.jpg" alt="MENIMI ENERGY"></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="nav-links" id="menu">
+        <li><a href="index.html" aria-current="page">Úvod</a></li>
+        <li><a href="sluzby.html">Služby</a></li>
+        <li><a href="#realizace">Realizace</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="obsah">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Elektro, FVE a servis. Jedna firma.</h1>
+        <p>MENIMI ENERGY z Ostravice navrhne elektrárnu, vyrobí rozvaděč, vyřídí distributora a systém dál hlídá.</p>
+        <a class="btn" href="#kontakt">Nezávazná poptávka</a>
+      </div>
+      <div class="hero-photo">
+        <img src="../assets/sidlo.jpg" alt="Moderní dům s fotovoltaikou na fasádě, Ostravice">
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <h2>Rozsah práce</h2>
+      <p class="lead">Nejsme jen montáž panelů. Držíme elektro od projektu po revizi.</p>
+      <table class="spec">
+        <tr><th>Fotovoltaika</th><td>Návrh, dokumentace, montáž, baterie, spuštění a předání dokladů.</td></tr>
+        <tr><th>E-mobilita</th><td>Dobíjecí stanice pro dům i firmu, napojení na domácí FVE.</td></tr>
+        <tr><th>Rozvaděče</th><td>AC/DC rozvodnice SCHRACK, typové kusy i výroba na míru.</td></tr>
+        <tr><th>Servis</th><td>Monitoring, telefonická podpora, prohlídky a revize.</td></tr>
+        <tr><th>Dotace a ČEZ</th><td>Jednání s distributorem a podklady pro Novou zelenou úsporám.</td></tr>
+      </table>
+    </section>
+
+    <section class="section wrap" id="realizace">
+      <h2>Hotové zakázky</h2>
+      <div class="pair">
+        <img src="../assets/dum-pstruzi.jpg" alt="Dřevěný dům s fotovoltaikou v Pstruží">
+        <img src="../assets/hero-pristresek.jpg" alt="Přístřešek s fotovoltaikou">
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <h2>Reference</h2>
+      <div class="quotes">
+        <blockquote>
+          <p>Osobní přístup, rychlá a čistá realizace, konečná cena podle nabídky. Žádné další dofakturace.</p>
+          <footer>Zdeněk Kubiczek, Pstruží · 8,615 kW, aku 9,6 kWh</footer>
+        </blockquote>
+        <blockquote>
+          <p>Servis byl kompletní: poradenství, instalace, dotace, ČEZ i zprovoznění aplikace.</p>
+          <footer>Aleš Matoušek, Pstruží · 9,6 kWp, aku 10,65 kWh</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section wrap" id="kontakt">
+      <div class="contact">
+        <div>
+          <h2>Kontakt</h2>
+          <p>Ing. Miroslav Menšík, MBA<br>Mgr. Nikola Menšíková</p>
+          <p>Ostravice čp. 921<br>739 14 Ostravice</p>
+          <p><a class="gold" href="tel:+420774408693">+420 774 408 693</a><br><a class="gold" href="mailto:office@menimi.cz">office@menimi.cz</a></p>
+        </div>
+        <form data-preview>
+          <label>Jméno <input name="name" autocomplete="name"></label>
+          <label>E-mail <input type="email" name="email" autocomplete="email"></label>
+          <label>Zpráva <textarea rows="4" name="message"></textarea></label>
+          <button class="btn" type="submit">Odeslat poptávku</button>
+          <p class="note">Náhled formuláře. Nic se neodesílá.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <span>MENIMI ENERGY s.r.o. · Energie zadarmo</span>
+    <span>Grafický návrh 3 · není produkční web</span>
+  </footer>
+  <script src="preview.js"></script>
+</body>
+</html>
